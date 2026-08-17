@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
   <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
   <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
-  <link rel="stylesheet" href="assets/css/pages/tarot.css?v=20260813-tarot-figma" />
+  <link rel="stylesheet" href="assets/css/pages/tarot.css?v=20260817-tarot-states" />
 </head>
 <body data-page="tarot" data-ui="lunavia-v2">
   <div class="shell">
@@ -119,6 +119,10 @@
               <div class="tarot-stage" id="stage" aria-live="polite">
                 <!-- 状态由 pages/tarot.js 注入 -->
               </div>
+              <div class="tarot-stage-shell__status" role="status" aria-live="polite">
+                <p class="tarot-stage-shell__status-title" data-i18n="Shuffling for your question…">Shuffling for your question…</p>
+                <p class="tarot-stage-shell__status-subtitle" data-i18n="When ready, the cards will reveal one by one.">When ready, the cards will reveal one by one.</p>
+              </div>
               <p class="tarot-stage-shell__caption" data-i18n="Ready when you are. The cards will reveal one by one.">Ready when you are. The cards will reveal one by one.</p>
             </div>
           </div>
@@ -158,7 +162,7 @@
   </div>
 
   <!-- ============================ SCRIPTS ============================ -->
-  <script src="assets/js/core/config.js?v=20260813-tarot-figma"></script>
+  <script src="assets/js/core/config.js?v=20260817-tarot-states"></script>
   <script src="assets/js/core/utils.js"></script>
   <script src="assets/js/core/store.js"></script>
   <script src="assets/js/core/api.js"></script>

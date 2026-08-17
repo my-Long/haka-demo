@@ -1075,3 +1075,909 @@
   .z-gallery__card { transition: none; }
   .z-gallery__card:hover { transform: none; }
 }
+
+/* ==========================================================================
+   10 · Figma restoration · input / loading / report states
+   Nodes: 325:10015, 486:3289, 491:3555
+   ========================================================================== */
+
+body[data-page="zodiac"] .zodiac {
+  padding: 72px 0 108px;
+}
+
+body[data-page="zodiac"] .zodiac__container {
+  max-width: 1376px;
+}
+
+.z-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.z-birth-shell {
+  display: grid;
+  grid-template-columns: 643px 570px;
+  gap: 98px;
+  align-items: center;
+  min-height: 648px;
+}
+
+.z-birth__content {
+  display: flex;
+  flex-direction: column;
+  gap: 68px;
+  min-width: 0;
+}
+
+.z-birth__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.z-birth__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f7dd9e;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.z-birth__eyebrow img {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+body[data-page="zodiac"] .z-birth__title {
+  margin: 0;
+  color: #f8f7fc;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 3.1vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.z-birth__title::first-letter {
+  color: inherit;
+}
+
+.z-birth__intro {
+  max-width: 571px;
+  margin: 0;
+  color: #9c95b0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body[data-page="zodiac"] .z-birth__card {
+  width: 580px;
+  min-height: 294px;
+  padding: 28px;
+  border: 1px solid rgba(174, 88, 255, 0.26);
+  border-radius: 24px;
+  background:
+    radial-gradient(95% 130% at 100% 0%, rgba(174, 88, 255, 0.2), transparent 56%),
+    linear-gradient(145deg, rgba(39, 29, 54, 0.98), rgba(25, 17, 36, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 24px 64px rgba(3, 1, 8, 0.24);
+}
+
+.z-birth__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.z-birth__label {
+  margin: 0 0 16px;
+  color: #f8f7fc;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+body[data-page="zodiac"] .z-birth__grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+body[data-page="zodiac"] .z-birth__grid .field {
+  min-width: 0;
+  margin: 0;
+}
+
+body[data-page="zodiac"] .z-birth__grid .select {
+  width: 100%;
+  height: 54px;
+  padding: 0 42px 0 16px;
+  color: #f8f7fc;
+  border: 1px solid #ae58ff;
+  border-radius: 16px;
+  background-color: #251c33;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body[data-page="zodiac"] .z-birth__preview {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+body[data-page="zodiac"] .z-birth__hint {
+  margin: 24px 0 0;
+  color: #8c829a;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+body[data-page="zodiac"] .z-birth__foot {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 36px;
+}
+
+#birthBack[hidden] {
+  display: none !important;
+}
+
+body[data-page="zodiac"] .z-birth__submit {
+  width: 325px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #a054f7 0%, #da60ed 100%);
+  box-shadow: 0 14px 38px rgba(174, 88, 255, 0.2);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.z-birth__submit img {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+body[data-page="zodiac"] .z-birth__foot .price-row {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body[data-page="zodiac"] .z-birth__foot .price-row__label {
+  color: #ac9fb8;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+body[data-page="zodiac"] .z-birth__foot .price-row__value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #f7dd9e;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.z-birth__visual {
+  position: relative;
+  width: 570px;
+  height: 570px;
+  margin: 0;
+  overflow: visible;
+}
+
+.z-birth__wheel {
+  width: 570px;
+  height: 570px;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 30px rgba(124, 55, 241, 0.22));
+}
+
+@media (max-width: 1399px) {
+  .z-birth-shell {
+    grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+    gap: clamp(40px, 6vw, 80px);
+  }
+
+  body[data-page="zodiac"] .z-birth__card,
+  .z-birth__visual,
+  .z-birth__wheel {
+    width: 100%;
+  }
+
+  .z-birth__visual,
+  .z-birth__wheel {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .z-birth-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.82fr);
+    gap: 34px;
+  }
+
+  .z-birth__content { gap: 44px; }
+  body[data-page="zodiac"] .z-birth__foot { grid-template-columns: 1fr auto; }
+  body[data-page="zodiac"] .z-birth__submit { width: 100%; }
+}
+
+@media (max-width: 767px) {
+  body[data-page="zodiac"] .zodiac { padding: 40px 0 72px; }
+
+  .z-birth-shell {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    min-height: 0;
+  }
+
+  .z-birth__visual {
+    order: -1;
+    width: min(360px, 92vw);
+    margin-inline: auto;
+  }
+
+  .z-birth__content { gap: 36px; }
+  body[data-page="zodiac"] .z-birth__title { font-size: 40px; }
+  body[data-page="zodiac"] .z-birth__card { width: 100%; padding: 22px 18px; }
+  body[data-page="zodiac"] .z-birth__grid { grid-template-columns: 1fr; gap: 12px; }
+
+  body[data-page="zodiac"] .z-birth__foot {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  body[data-page="zodiac"] .z-birth__submit { width: 100%; }
+  body[data-page="zodiac"] .z-birth__foot .price-row { align-items: flex-start; }
+}
+
+body[data-page="zodiac"] .z-stage {
+  min-height: 616px;
+  display: grid;
+  place-items: start center;
+}
+
+body[data-page="zodiac"] .z-reveal {
+  width: 420px;
+  max-width: 100%;
+  min-height: 514px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.z-reveal__figure {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  flex: 0 0 420px;
+}
+
+.z-reveal__wheel {
+  width: 420px;
+  height: 420px;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 30px rgba(124, 55, 241, 0.24));
+  animation: zFigmaWheelBreathe 4.8s ease-in-out infinite;
+  transition: opacity 420ms ease, transform 520ms ease, filter 520ms ease;
+}
+
+.z-reveal__loading-title {
+  width: 100%;
+  margin: 0;
+  color: #f8f7fc;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+body[data-page="zodiac"] .z-reveal__caption {
+  min-height: 18px;
+  margin: 0;
+  color: #ac9fb8;
+  font-size: 14px;
+  line-height: 18px;
+  opacity: 1;
+  transform: none;
+}
+
+.z-reveal.p-search .z-reveal__wheel {
+  filter: drop-shadow(0 0 42px rgba(124, 55, 241, 0.34));
+  transform: scale(1.015);
+}
+
+.z-reveal.p-lock .z-reveal__wheel,
+.z-reveal.p-form .z-reveal__wheel,
+.z-reveal.p-reveal .z-reveal__wheel,
+.z-reveal.p-hold .z-reveal__wheel {
+  filter: drop-shadow(0 0 50px rgba(174, 88, 255, 0.4));
+}
+
+.z-reveal.p-handoff .z-reveal__wheel {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+@keyframes zFigmaWheelBreathe {
+  0%, 100% { transform: scale(0.99); opacity: 0.92; }
+  50% { transform: scale(1.015); opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  body[data-page="zodiac"] .z-stage { min-height: 500px; }
+
+  body[data-page="zodiac"] .z-reveal,
+  .z-reveal__figure,
+  .z-reveal__wheel {
+    width: min(340px, 90vw);
+  }
+
+  .z-reveal__figure,
+  .z-reveal__wheel {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .z-reveal__loading-title { font-size: 25px; line-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .z-reveal__wheel { animation: none; transition: none; }
+}
+
+/* ---- Result · Figma 491:3555 ---- */
+body[data-page="zodiac"] #viewReport {
+  width: 100%;
+}
+
+body[data-page="zodiac"] .z-report {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-page="zodiac"] .z-report__bar {
+  display: none;
+}
+
+.z-report-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 430px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 72px;
+  align-items: center;
+  padding: 52px 56px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background:
+    radial-gradient(75% 120% at 100% 50%, rgba(174, 88, 255, 0.24), transparent 70%),
+    linear-gradient(112deg, #20152d 0%, #2b1a3c 58%, #4b2c66 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.z-report-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.26;
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 27%, rgba(246, 221, 158, 0.75) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 35% 78%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 88% 81%, rgba(246, 221, 158, 0.72) 0 1px, transparent 1.6px);
+  background-size: 181px 157px, 229px 211px, 263px 239px, 307px 271px;
+}
+
+.z-report-hero__copy {
+  min-width: 0;
+  max-width: 720px;
+}
+
+.z-report-hero__eyebrow,
+.z-report-card__eyebrow,
+.z-report-ending__eyebrow {
+  color: #f7dd9e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.z-report-hero__title {
+  max-width: 780px;
+  margin: 14px 0 18px;
+  color: #f8f7fc;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 3.2vw, 54px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+}
+
+.z-report-hero__summary {
+  max-width: 670px;
+  margin: 0;
+  color: #c1bacd;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.z-report-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.z-report-hero__facts span {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  color: #ded8e8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(13, 8, 20, 0.24);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.z-report-hero__visual {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(247, 221, 158, 0.32);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(174, 88, 255, 0.24), transparent 64%),
+    rgba(14, 8, 22, 0.45);
+  box-shadow:
+    0 0 0 16px rgba(255, 255, 255, 0.025),
+    0 0 56px rgba(174, 88, 255, 0.2);
+}
+
+.z-report-hero__image {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+.z-report-hero__fallback {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f7dd9e;
+  font-size: 108px;
+  opacity: 0.28;
+}
+
+.z-report-hero__visual.is-art-fallback .z-report-hero__fallback {
+  opacity: 0.9;
+}
+
+.z-report-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.z-report-card {
+  min-height: 388px;
+  display: grid;
+  grid-template-columns: 458px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: #181124;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.z-report-card__visual {
+  position: relative;
+  min-height: 292px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(174, 88, 255, 0.18);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(174, 88, 255, 0.22), transparent 42%),
+    linear-gradient(145deg, #261833, #110b1b);
+}
+
+.z-report-card__visual::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(16, 10, 24, 0.86), transparent 32%, transparent 68%, rgba(16, 10, 24, 0.86)),
+    linear-gradient(180deg, rgba(16, 10, 24, 0.3), transparent 50%, rgba(16, 10, 24, 0.54));
+}
+
+.z-report-card__image {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  filter: saturate(0.76) contrast(1.05);
+  transform: scale(1.12);
+}
+
+.z-report-card[data-variant="inner"] .z-report-card__image {
+  transform: scale(1.3) translate(7%, 5%);
+}
+
+.z-report-card[data-variant="love"] .z-report-card__image {
+  transform: scale(1.24) translate(-8%, -3%);
+}
+
+.z-report-card[data-variant="career"] .z-report-card__image {
+  transform: scale(1.36) translate(8%, -6%);
+}
+
+.z-report-card__symbol {
+  position: relative;
+  z-index: 3;
+  color: #f7dd9e;
+  font-family: var(--font-display);
+  font-size: 104px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 38px rgba(247, 221, 158, 0.22);
+}
+
+.z-report-card__glyph {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  bottom: 18px;
+  color: rgba(247, 221, 158, 0.7);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.z-report-card__copy {
+  min-width: 0;
+}
+
+.z-report-card__title {
+  margin: 12px 0 18px;
+  color: #f8f7fc;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.z-report-card__text {
+  max-width: 640px;
+  margin: 0;
+  color: #aaa2b8;
+  font-size: 16px;
+  line-height: 27px;
+}
+
+.z-report-card__meta {
+  margin-top: 22px;
+  color: #8f849d;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.z-report-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.z-report-duo__cell {
+  min-height: 280px;
+  padding: 46px 48px;
+  border: 1px solid rgba(174, 88, 255, 0.72);
+  border-radius: 24px;
+  background:
+    radial-gradient(100% 120% at 0% 0%, rgba(174, 88, 255, 0.13), transparent 58%),
+    #181124;
+}
+
+.z-report-duo__cell--blind {
+  border-color: rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(100% 120% at 100% 100%, rgba(105, 68, 142, 0.13), transparent 58%),
+    #181124;
+}
+
+.z-report-duo__icon {
+  color: #f7dd9e;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.z-report-duo__title {
+  margin: 22px 0 14px;
+  color: #f8f7fc;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.z-report-duo__text {
+  max-width: 54ch;
+  margin: 0;
+  color: #aaa2b8;
+  font-size: 15px;
+  line-height: 25px;
+}
+
+.z-report-ending {
+  max-width: 790px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 68px auto 10px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.z-report-ending__badge {
+  width: 108px;
+  height: 108px;
+  display: block;
+  margin-bottom: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(174, 88, 255, 0.24));
+}
+
+.z-report-ending__title {
+  margin: 14px 0 16px;
+  color: #f8f7fc;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.z-report-ending__text {
+  max-width: 590px;
+  margin: 0;
+  color: #aaa2b8;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.z-report-ending__actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+body[data-page="zodiac"] .z-report-ending__primary,
+body[data-page="zodiac"] .z-report-ending__secondary {
+  min-width: 206px;
+  min-height: 52px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body[data-page="zodiac"] .z-report-ending__primary {
+  border: 0;
+  background: linear-gradient(90deg, #a054f7, #da60ed);
+}
+
+body[data-page="zodiac"] .z-report-ending__secondary {
+  color: #f3d7ff;
+  border-color: rgba(174, 88, 255, 0.44);
+  background: rgba(174, 88, 255, 0.06);
+}
+
+.z-report-ending__history,
+.z-report__utility {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a99db6;
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.z-report-ending__history {
+  margin-top: 18px;
+}
+
+body[data-page="zodiac"] .z-report .z-inline-note {
+  margin-top: 20px;
+}
+
+body[data-page="zodiac"] .z-report > .z-disclaimer {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 1199px) {
+  .z-report-hero {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 42px;
+    padding: 46px;
+  }
+
+  .z-report-hero__visual {
+    width: 280px;
+    height: 280px;
+  }
+
+  .z-report-card {
+    grid-template-columns: minmax(300px, 0.86fr) minmax(0, 1.14fr);
+    gap: 36px;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 899px) {
+  .z-report-hero {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 28px;
+    padding: 38px;
+  }
+
+  .z-report-hero__visual {
+    width: 230px;
+    height: 230px;
+  }
+
+  .z-report-card {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 28px;
+    padding: 30px;
+  }
+
+  .z-report-card__visual { min-height: 260px; }
+  .z-report-card__title { font-size: 30px; }
+  .z-report-duo { gap: 20px; }
+  .z-report-duo__cell { padding: 36px 32px; }
+}
+
+@media (max-width: 767px) {
+  body[data-page="zodiac"] .z-report { gap: 18px; }
+
+  .z-report-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 28px 22px 30px;
+  }
+
+  .z-report-hero__copy { order: 2; }
+  .z-report-hero__visual {
+    order: 1;
+    width: min(270px, 76vw);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .z-report-hero__title { font-size: 36px; }
+  .z-report-hero__facts { margin-top: 22px; }
+  .z-report-stack { gap: 18px; }
+
+  .z-report-card {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    min-height: 0;
+    padding: 20px 20px 28px;
+  }
+
+  .z-report-card__visual { min-height: 240px; }
+  .z-report-card__title { font-size: 28px; }
+  .z-report-card__text { font-size: 15px; line-height: 25px; }
+
+  .z-report-duo {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .z-report-duo__cell {
+    min-height: 0;
+    padding: 30px 24px;
+  }
+
+  .z-report-ending {
+    margin-top: 46px;
+    padding-inline: 8px;
+  }
+
+  .z-report-ending__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  body[data-page="zodiac"] .z-report-ending__primary,
+  body[data-page="zodiac"] .z-report-ending__secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="zodiac"] .z-report { animation: none; }
+}

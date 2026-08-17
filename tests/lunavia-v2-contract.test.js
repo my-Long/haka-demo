@@ -34,7 +34,7 @@ const protectedHashes = {
 
 const businessScriptHashes = {
   'assets/js/pages/tarot.js': 'd21c4af2541f33168b2b3638d6029a6e67ca8b67401d6a667b4d398816567141',
-  'assets/js/pages/zodiac.js': '9aa0c160f83db9916dfc2bd49d0cdbe7e5ae615611488e53207bada51ed690e7',
+  'assets/js/pages/zodiac.js': '8f39f62ac26fb307c42f8cc1a9cfb7eb139e9b1e2b09332701dcc835c3ce177f',
   'assets/js/pages/guide.js': '226a965d5d237de294211090ff02703b1d9d1096dc01df4364d73182788a8c1f',
   'assets/js/pages/account.js': 'fdfe451b797e9a68383224ccc4ecccc7a9935eb92964a99552e470b71495d427',
   'assets/js/pages/add-gold-coins.js': '464728083627c396605334216e9568513b17ce6d7a4ed1302a0ef3919f5a994c',
@@ -59,8 +59,8 @@ for (const page of targetPages) {
 }
 
 for (const [page, pageVersion] of Object.entries({
-  'tarot.html': '20260813-tarot-figma',
-  'zodiac.html': visualSystemVersion,
+  'tarot.html': '20260817-tarot-states',
+  'zodiac.html': '20260817-figma-restoration',
 })) {
   const pageName = path.basename(page, '.html');
   assert.match(

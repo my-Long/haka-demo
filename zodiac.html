@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
   <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
   <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
-  <link rel="stylesheet" href="assets/css/pages/zodiac.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/zodiac.css?v=20260817-figma-restoration" />
 </head>
 <body data-page="zodiac" data-ui="lunavia-v2">
   <div class="shell">
@@ -23,13 +23,13 @@
         <div class="container zodiac__container">
 
           <!-- ===================== VIEW 1 · INTRO ===================== -->
-          <div class="z-view is-active" id="viewIntro">
+          <div class="z-view" id="viewIntro" hidden aria-hidden="true">
             <div class="z-intro">
               <div class="z-ring-wrap">
                 <div class="z-ring" id="introRing" aria-hidden="true"></div>
               </div>
               <div class="z-intro__copy">
-                <h1 class="z-intro__title" id="z-title" data-i18n>Discover Your Zodiac</h1>
+                <h1 class="z-intro__title" data-i18n>Discover Your Zodiac</h1>
                 <p class="z-intro__sub" data-i18n>Explore a zodiac-inspired portrait based on your birth date.</p>
                 <div class="z-intro__actions">
                   <button type="button" class="btn btn--primary btn--lg" id="startBtn" data-i18n>Reveal My Sign</button>
@@ -48,43 +48,58 @@
           </div>
 
           <!-- ===================== VIEW 2 · BIRTH DATE ===================== -->
-          <div class="z-view" id="viewBirth" hidden>
-            <div class="z-birth">
-              <div class="z-birth__card card card--elev card--pad-lg">
-                <h2 class="z-birth__title" data-i18n>When were you born?</h2>
-                <p class="z-birth__hint" data-i18n>We only use your birth date to identify your sun sign and create this portrait.</p>
-
-                <form class="z-birth__form" id="birthForm" autocomplete="off" novalidate>
-                  <div class="z-birth__grid">
-                    <div class="field">
-                      <label class="label" for="bMonth" data-i18n>Month</label>
-                      <select class="select" id="bMonth"></select>
-                    </div>
-                    <div class="field">
-                      <label class="label" for="bDay" data-i18n>Day</label>
-                      <select class="select" id="bDay"></select>
-                    </div>
-                    <div class="field">
-                      <label class="label" for="bYear" data-i18n>Year</label>
-                      <select class="select" id="bYear"></select>
-                    </div>
+          <div class="z-view is-active" id="viewBirth">
+            <div class="z-birth-shell" data-figma-node-id="325:10015">
+              <div class="z-birth__content">
+                <div class="z-birth__lead">
+                  <div class="z-birth__eyebrow">
+                    <img src="assets/images/zodiac/figma-325-10015/zodiac-badge.svg" alt="" width="26" height="26" />
+                    <span data-i18n>Zodiac Portrait</span>
                   </div>
+                  <h1 class="z-birth__title" id="z-title" data-i18n>Discover Your Zodiac</h1>
+                  <p class="z-birth__intro" data-i18n>Create a personalized zodiac profile exploring your core personality, emotional patterns, relationship style, and career motivations—all in one continuous, savable reading.</p>
+                </div>
 
-                  <p class="field__error" id="birthError" style="display:none" data-i18n>Enter a valid birth date.</p>
+                <div class="z-birth__card">
+                  <form class="z-birth__form" id="birthForm" autocomplete="off" novalidate>
+                    <p class="z-birth__label" data-i18n>Birth Date</p>
+                    <div class="z-birth__grid">
+                      <div class="field">
+                        <label class="z-visually-hidden" for="bYear" data-i18n>Year</label>
+                        <select class="select" id="bYear" data-i18n-attr="aria-label:Year"></select>
+                      </div>
+                      <div class="field">
+                        <label class="z-visually-hidden" for="bMonth" data-i18n>Month</label>
+                        <select class="select" id="bMonth" data-i18n-attr="aria-label:Month"></select>
+                      </div>
+                      <div class="field">
+                        <label class="z-visually-hidden" for="bDay" data-i18n>Day</label>
+                        <select class="select" id="bDay" data-i18n-attr="aria-label:Day"></select>
+                      </div>
+                    </div>
 
-                  <div class="z-birth__preview" id="birthPreview" aria-live="polite"></div>
+                    <p class="field__error" id="birthError" style="display:none" data-i18n>Enter a valid birth date.</p>
+                    <div class="z-birth__preview" id="birthPreview" aria-live="polite"></div>
+                    <p class="z-birth__hint" data-i18n>We only use your birth date to identify your sun sign and create this portrait.</p>
 
-                  <div class="price-row" id="birthPrice">
-                    <span class="price-row__label" data-i18n>Zodiac Portrait</span>
-                    <span class="price-row__value" id="birthCost"></span>
-                  </div>
-
-                  <div class="z-birth__foot">
-                    <button type="button" class="btn btn--ghost" id="birthBack" data-i18n>Back</button>
-                    <button type="submit" class="btn btn--primary btn--lg" id="continueBtn" data-i18n>Continue</button>
-                  </div>
-                </form>
+                    <div class="z-birth__foot">
+                      <button type="button" class="btn btn--ghost" id="birthBack" hidden data-i18n>Back</button>
+                      <button type="submit" class="btn btn--primary btn--lg z-birth__submit" id="continueBtn">
+                        <img src="assets/images/zodiac/figma-325-10015/sparkle.svg" alt="" width="20" height="20" />
+                        <span data-i18n>Generate My Zodiac Profile</span>
+                      </button>
+                      <div class="price-row" id="birthPrice">
+                        <span class="price-row__label" data-i18n>This reading</span>
+                        <span class="price-row__value" id="birthCost"></span>
+                      </div>
+                    </div>
+                  </form>
+                </div>
               </div>
+
+              <figure class="z-birth__visual" aria-hidden="true">
+                <img class="z-birth__wheel" src="assets/images/zodiac/figma-325-10015/zodiac-wheel-transparent.png" alt="" width="570" height="570" />
+              </figure>
             </div>
           </div>
 
@@ -118,7 +133,7 @@
   </div>
 
   <!-- ============================ SCRIPTS ============================ -->
-  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/config.js?v=20260817-zodiac-figma"></script>
   <script src="assets/js/core/utils.js"></script>
   <script src="assets/js/core/store.js"></script>
   <script src="assets/js/core/api.js"></script>
@@ -132,6 +147,6 @@
   <script src="assets/js/components/header.js"></script>
   <script src="assets/js/components/footer.js"></script>
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/pages/zodiac.js?v=20260812-ring-art1"></script>
+  <script src="assets/js/pages/zodiac.js?v=20260817-figma-restoration"></script>
 </body>
 </html>

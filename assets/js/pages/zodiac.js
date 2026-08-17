@@ -25,12 +25,13 @@
   const ZCFG = CFG.zodiac;
   const COST = CFG.prices.zodiacPortrait;
   const SVGNS = 'http://www.w3.org/2000/svg';
+  const FIGMA_WHEEL = 'assets/images/zodiac/figma-325-10015/zodiac-wheel-transparent.png';
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'];
 
   const state = {
-    view: 'intro',
+    view: 'birth',
     birth: null,      /* { y, m, d, iso } */
     sign: null,       /* 本地计算，仅用于动画预展示 */
     portrait: null,
@@ -373,23 +374,24 @@
   function mountReveal(sign) {
     const root = U.el('div', { class: 'z-reveal' });
     root.style.setProperty('--acc', sign.accent);
+    root.setAttribute('data-sign', sign.id);
 
-    const field = U.el('div', { class: 'z-reveal__field' });
-    const ring = U.el('div', { class: 'z-ring' });
-    mountRing(ring, { core: false, dust: true });
-    const halo = U.el('div', { class: 'z-reveal__halo' });
-    const glyph = U.el('div', { class: 'z-reveal__glyph', text: sign.glyph });
-    let constEl = constellation(sign, 'z-const');
-    field.append(ring, halo, constEl, glyph);
-
-    const nameEl  = U.el('div', { class: 'z-reveal__name',  text: U.t(sign.name) });
-    const rangeEl = U.el('div', { class: 'z-reveal__range', text: sign.dateLabel });
-    const titleEl = U.el('div', { class: 'z-reveal__title' });
-    const leadEl  = U.el('p',   { class: 'z-reveal__lead' });
-    const meta = U.el('div', { class: 'z-reveal__meta' }, [nameEl, rangeEl, titleEl, leadEl]);
-
-    const caption = U.el('p', { class: 'z-reveal__caption' });
-    root.append(field, meta, caption);
+    const wheel = U.el('img', {
+      class: 'z-reveal__wheel',
+      src: FIGMA_WHEEL,
+      alt: '',
+      width: '420',
+      height: '420',
+      decoding: 'async',
+      draggable: 'false',
+    });
+    const figure = U.el('div', { class: 'z-reveal__figure', 'aria-hidden': 'true' }, [wheel]);
+    const title = U.el('h1', { class: 'z-reveal__loading-title', text: U.t('Creating Your Zodiac...') });
+    const caption = U.el('p', {
+      class: 'z-reveal__caption',
+      text: U.t('When it is ready, your result will appear.'),
+    });
+    root.append(figure, title, caption);
     els.stage.replaceChildren(root);
 
     const PHASES = ['p-intro', 'p-search', 'p-lock', 'p-form', 'p-reveal', 'p-hold', 'p-handoff'];
@@ -409,45 +411,31 @@
     }
     function say(text) { caption.textContent = text; }
 
-    function markTarget() {
-      ring.querySelectorAll('.z-ring__node').forEach(function (n) {
-        if (n.getAttribute('data-sign') === sign.id) n.classList.add('is-target');
-        else n.classList.add('is-dim');
-      });
-    }
-
     const api = {
       done: done,
 
       play: function () {
-        /* 10.1 0.00–0.25s 即时反馈：视图切换本身已提供 100ms 内的视觉变化 */
-        say('');
-        at(250,  function () { phase('intro');  say(U.t('Finding your sign...')); });   /* 10.2 */
-        at(1100, function () { phase('search'); });                                /* 10.3 */
-        at(2500, function () { phase('lock');   markTarget(); say(''); });         /* 10.4 停顿不放多余文字 */
-        at(3150, function () { phase('form'); });                                  /* 10.5 */
-        at(4150, function () { phase('reveal'); });                                /* 10.6 */
+        say(U.t('When it is ready, your result will appear.'));
+        at(250,  function () { phase('intro'); });
+        at(1100, function () { phase('search'); });
+        at(2500, function () { phase('lock'); });
+        at(3150, function () { phase('form'); });
+        at(4150, function () { phase('reveal'); });
         at(ZCFG.revealMs, function () { resolveDone(); });
       },
 
       /** 服务端星座与本地预展示不一致时，在 Lock 之前静默替换 */
       correctSign: function (real) {
         root.style.setProperty('--acc', real.accent);
-        glyph.textContent = real.glyph;
-        nameEl.textContent = U.t(real.name);
-        rangeEl.textContent = real.dateLabel;
-        const next = constellation(real, 'z-const');
-        constEl.replaceWith(next);
-        constEl = next;
+        root.setAttribute('data-sign', real.id);
         sign = real;
       },
 
-      /** LLM 标题（+ Summary 第一行）就绪后补充展示（§10.6） */
+      /** 结果提前就绪时仅缓存标题；加载页仍保持 Figma 的稳定提示。 */
       setTitle: function (title, summary) {
         if (!title) return;
-        titleEl.textContent = title;
-        leadEl.textContent = summary ? firstSentence(summary) : '';
-        root.classList.add('is-titled');
+        root.dataset.resultTitle = title;
+        if (summary) root.dataset.resultSummary = firstSentence(summary);
       },
 
       /** §10.9 Reveal Hold */
@@ -684,108 +672,139 @@
     const sign = w.ZODIAC_BY_ID[portrait.signId];
     const r = portrait.report || {};
     const host = els.views.report;
+    const signArtwork = w.ZODIAC_ART[sign.id].image;
 
     const root = U.el('div', { class: 'z-report' });
     root.style.setProperty('--acc', sign.accent);
 
-    /* 报告右上角：+ New / History（§17.2） */
-    const newTop = U.el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: U.t('+ New') });
+    /* 报告右上角：保留原有新建与历史入口，不改变业务行为。 */
+    const newTop = U.el('button', { class: 'z-report__utility', type: 'button', text: U.t('+ New') });
     const histTop = U.el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: U.t('History') });
     newTop.addEventListener('click', startNewReading);
     histTop.addEventListener('click', openDrawer);
     root.appendChild(U.el('div', { class: 'z-report__bar' }, [newTop, histTop]));
 
-    /* ---- Hero ---- */
-    const hero = U.el('header', { class: 'z-hero' }, [
-      U.el('div', { class: 'z-hero__art' }, [artBlock(sign, 'hero')]),
-      U.el('div', { class: 'z-hero__copy' }, [
-        U.el('div', { class: 'z-hero__eyebrow' }, [
-          U.el('span', { class: 'z-hero__glyph', text: sign.glyph }),
-          U.el('h1', { class: 'z-hero__name', text: U.t(sign.name) }),
-        ]),
-        U.el('div', { class: 'z-hero__facts' }, [
+    /* ---- Hero · Figma 491:3555 ---- */
+    const heroImage = U.el('img', {
+      class: 'z-report-hero__image',
+      src: signArtwork,
+      alt: U.t(sign.name) + ' zodiac portrait',
+      decoding: 'async',
+    });
+    heroImage.addEventListener('error', function () {
+      heroImage.hidden = true;
+      heroImage.parentElement.classList.add('is-art-fallback');
+    });
+
+    const hero = U.el('header', { class: 'z-report-hero' }, [
+      U.el('div', { class: 'z-report-hero__copy' }, [
+        U.el('div', {
+          class: 'z-report-hero__eyebrow',
+          text: U.t('Your Zodiac Portrait') + ' · ' + prettyBirth(portrait.birthDate),
+        }),
+        U.el('h1', {
+          class: 'z-report-hero__title',
+          text: U.t(sign.name) + ': ' + (r.title || U.t(sign.name)),
+        }),
+        U.el('p', { class: 'z-report-hero__summary', text: r.summary || '' }),
+        U.el('div', { class: 'z-report-hero__facts' }, [
+          U.el('span', { text: sign.glyph + '  ' + U.t(sign.name) }),
           U.el('span', { text: U.t(sign.element) + ' · ' + U.t(sign.modality) }),
           U.el('span', { text: sign.dateLabel }),
-          U.el('span', { text: 'Born ' + prettyBirth(portrait.birthDate) }),
         ]),
-        U.el('div', { class: 'z-hero__keys', text: sign.keywords.map(U.t).join(' · ') }),
-        U.el('p', { class: 'z-hero__title', text: r.title || U.t(sign.name) }),
-        U.el('p', { class: 'z-hero__summary', text: r.summary || '' }),
+      ]),
+      U.el('figure', { class: 'z-report-hero__visual' }, [
+        heroImage,
+        U.el('span', { class: 'z-report-hero__fallback', text: sign.glyph }),
       ]),
     ]);
     root.appendChild(hero);
 
-    /* ---- Your Core：桌面左文右图 ---- */
-    root.appendChild(section({
-      eyebrow: 'Your Core',
-      title: 'This Is How You Move Through Life',
-      text: r.core,
-      art: artBlock(sign, 'core'),
-      flip: false,
-    }));
+    /* ---- 四段报告卡片 · 与 Figma 保持统一的信息节奏 ---- */
+    const reportSections = [
+      { number: '01', label: 'Your Core', title: 'This Is How You Move Through Life', text: r.core, symbol: '✦', variant: 'core' },
+      { number: '02', label: 'Inner World', title: "What You Don't Always Show", text: r.innerWorld, symbol: '☾', variant: 'inner' },
+      { number: '03', label: 'Relationships', title: 'How You Love', text: r.love, symbol: '∞', variant: 'love' },
+      { number: '04', label: 'Career & Drive', title: 'How You Work Best', text: r.career, symbol: '↗', variant: 'career' },
+    ];
+    const reportStack = U.el('div', { class: 'z-report-stack' });
 
-    /* ---- Your Inner World ---- */
-    root.appendChild(section({
-      eyebrow: 'Your Inner World',
-      title: "What You Don't Always Show",
-      text: r.innerWorld,
-      art: artBlock(sign, 'inner'),
-      flip: true,
-    }));
+    reportSections.forEach(function (item) {
+      const cardImage = U.el('img', {
+        class: 'z-report-card__image',
+        src: signArtwork,
+        alt: '',
+        loading: 'lazy',
+        decoding: 'async',
+      });
+      cardImage.addEventListener('error', function () { cardImage.hidden = true; });
 
-    /* ---- Relationships：抽一句重点句放大，增加阅读节奏（§12.4） ---- */
-    root.appendChild(section({
-      eyebrow: 'Relationships',
-      title: 'How You Love',
-      lead: firstSentence(r.love),
-      text: restAfterFirstSentence(r.love),
-      art: artBlock(sign, 'love'),
-      flip: false,
-    }));
-
-    /* ---- Career & Drive ---- */
-    root.appendChild(section({
-      eyebrow: 'Career & Drive',
-      title: 'How You Work Best',
-      text: r.career,
-      art: artBlock(sign, 'career'),
-      flip: true,
-    }));
-
-    /* ---- Strength / Blind Spot：减少图片信息，突出文字（§12.6） ---- */
-    root.appendChild(U.el('section', { class: 'z-sec' }, [
-      U.el('div', { class: 'z-duo' }, [
-        U.el('div', { class: 'z-duo__cell z-duo__cell--strength' }, [
-          U.el('div', { class: 'z-duo__label', text: U.t('Your Strength') }),
-          U.el('p', { class: 'z-duo__text', text: r.strength || '' }),
+      reportStack.appendChild(U.el('section', { class: 'z-report-card', 'data-variant': item.variant }, [
+        U.el('div', { class: 'z-report-card__visual', 'aria-hidden': 'true' }, [
+          cardImage,
+          U.el('span', { class: 'z-report-card__symbol', text: item.symbol }),
+          U.el('span', { class: 'z-report-card__glyph', text: sign.glyph }),
         ]),
-        U.el('div', { class: 'z-duo__cell' }, [
-          U.el('div', { class: 'z-duo__label', text: U.t('Your Blind Spot') }),
-          U.el('p', { class: 'z-duo__text', text: r.blindSpot || '' }),
+        U.el('div', { class: 'z-report-card__copy' }, [
+          U.el('div', {
+            class: 'z-report-card__eyebrow',
+            text: item.number + ' · ' + U.t(item.label),
+          }),
+          U.el('h2', { class: 'z-report-card__title', text: U.t(item.title) }),
+          U.el('p', { class: 'z-report-card__text', text: item.text || '' }),
+          U.el('div', {
+            class: 'z-report-card__meta',
+            text: sign.keywords.map(U.t).join(' · '),
+          }),
         ]),
+      ]));
+    });
+    root.appendChild(reportStack);
+
+    /* ---- Strength / Blind Spot ---- */
+    root.appendChild(U.el('section', { class: 'z-report-duo' }, [
+      U.el('article', { class: 'z-report-duo__cell z-report-duo__cell--strength' }, [
+        U.el('div', { class: 'z-report-duo__icon', text: '✦' }),
+        U.el('h2', { class: 'z-report-duo__title', text: U.t('Your Strength') }),
+        U.el('p', { class: 'z-report-duo__text', text: r.strength || '' }),
+      ]),
+      U.el('article', { class: 'z-report-duo__cell z-report-duo__cell--blind' }, [
+        U.el('div', { class: 'z-report-duo__icon', text: '◈' }),
+        U.el('h2', { class: 'z-report-duo__title', text: U.t('Your Blind Spot') }),
+        U.el('p', { class: 'z-report-duo__text', text: r.blindSpot || '' }),
       ]),
     ]));
 
     /* ---- Ending ---- */
-    const endConst = U.el('div', { class: 'z-ending__const' });
-    endConst.appendChild(constellation(sign, 'z-const'));
-    endConst.querySelectorAll('.z-const__star').forEach(function (s) { s.style.opacity = '0.95'; });
-    endConst.querySelectorAll('.z-const__line').forEach(function (s) { s.style.strokeDashoffset = '0'; });
-
-    const newBtn   = U.el('button', { class: 'btn btn--primary btn--lg', type: 'button', text: U.t('New Reading') });
-    const histBtn  = U.el('button', { class: 'btn btn--secondary', type: 'button', text: U.t('History') });
-    const guideBtn = U.el('button', { class: 'btn btn--ghost', type: 'button', text: U.t('Explore Your Portrait with an AI Guide') });
+    const newBtn = U.el('button', {
+      class: 'btn btn--primary btn--lg z-report-ending__primary',
+      type: 'button',
+      text: U.t('Start a New Reading'),
+    });
+    const histBtn = U.el('button', {
+      class: 'z-report-ending__history',
+      type: 'button',
+      text: U.t('View History'),
+    });
+    const guideBtn = U.el('button', {
+      class: 'btn btn--secondary btn--lg z-report-ending__secondary',
+      type: 'button',
+      text: U.t('Talk with an AI Guide'),
+    });
     newBtn.addEventListener('click', startNewReading);
     histBtn.addEventListener('click', openDrawer);
     guideBtn.addEventListener('click', function () { handoffToGuide(portrait); });
 
-    const ending = U.el('section', { class: 'z-ending' }, [
-      endConst,
-      U.el('p', { class: 'z-ending__text', text: r.ending || '' }),
-      U.el('div', { class: 'z-ending__actions' }, [newBtn, histBtn, guideBtn]),
-      U.el('div', { class: 'z-ending__links' }, [
-        U.el('a', { class: 'link-quiet', href: CFG.routes.tarot, text: U.t('Explore Tarot Reflection') }),
-      ]),
+    const ending = U.el('section', { class: 'z-report-ending' }, [
+      U.el('img', { class: 'z-report-ending__badge', src: FIGMA_WHEEL, alt: '', loading: 'lazy' }),
+      U.el('p', { class: 'z-report-ending__eyebrow', text: U.t('Your Zodiac Portrait') }),
+      U.el('h2', { class: 'z-report-ending__title', text: r.ending || '' }),
+      U.el('p', {
+        class: 'z-report-ending__text',
+        text: U.t('Return whenever you want to reflect on this portrait from a new perspective.'),
+      }),
+      U.el('div', { class: 'z-report-ending__actions' }, [newBtn, guideBtn]),
+      histBtn,
     ]);
     if (o.fromHistory) {
       ending.appendChild(U.el('p', {

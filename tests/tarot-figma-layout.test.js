@@ -18,6 +18,9 @@ assert.match(html, /<main[^>]+data-tarot-figma/, 'Tarot must opt into the Figma 
 assert.match(html, /class="tarot-hero"/, 'Tarot must expose the Figma hero grid');
 assert.match(html, /class="tarot-hero__copy"/, 'Tarot hero copy must have its own column');
 assert.match(html, /class="tarot-stage-shell"/, 'Tarot stage must have its own visual column');
+assert.match(html, /class="tarot-stage-shell__status"/, 'Tarot stage must expose a real-DOM shuffle status');
+assert.match(html, /data-i18n="Shuffling for your question…"/, 'Tarot shuffle title must support i18n');
+assert.match(html, /data-i18n="When ready, the cards will reveal one by one\."/, 'Tarot shuffle subtitle must support i18n');
 assert.match(html, /class="tarot-how"/, 'Tarot must include the How the Reading Works section');
 assert.equal((html.match(/class="tarot-how__card"/g) || []).length, 3, 'Tarot must render three process cards');
 
@@ -41,8 +44,8 @@ for (const id of [
   assert.match(html, new RegExp(`id=["']${id}["']`), `Tarot must retain #${id}`);
 }
 
-assert.match(html, /assets\/css\/pages\/tarot\.css\?v=20260813-tarot-figma/, 'Tarot CSS cache must be invalidated');
-assert.match(html, /assets\/js\/core\/config\.js\?v=20260813-tarot-figma/, 'Tarot i18n cache must be invalidated');
+assert.match(html, /assets\/css\/pages\/tarot\.css\?v=20260817-tarot-states/, 'Tarot CSS cache must be invalidated');
+assert.match(html, /assets\/js\/core\/config\.js\?v=20260817-tarot-states/, 'Tarot i18n cache must be invalidated');
 
 const expectedAssets = {
   'seer.png': [660, 660],
@@ -83,6 +86,52 @@ assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.tarot-stage\s+\.stag
 assert.match(css, /@media\s*\(max-width:\s*480px\)[\s\S]*?body\[data-page="tarot"\]\s+\.acct\s*\{[^}]*display:\s*none/s, 'narrow Tarot header must move the account shortcut into the drawer');
 assert.match(css, /@media\s*\(max-width:\s*480px\)[\s\S]*?body\[data-page="tarot"\]\s+\.brand__name\s*\{[^}]*display:\s*none/s, 'narrow Tarot header must keep all actions inside the viewport');
 assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/, 'Tarot motion must respect reduced-motion preferences');
+assert.match(
+  css,
+  /body\[data-page="tarot"\]\s+\.tarot::before\s*\{[^}]*content:\s*none[^}]*display:\s*none/s,
+  'Tarot page must disable its local purple background halo',
+);
+assert.match(css, /\.tarot-page:has\(#stage \.stage-shuffle\)\s+\.tarot-hero__copy/, 'shuffle state must hide the editing column');
+assert.match(
+  css,
+  /\.tarot-page:has\(#stage \.stage-shuffle\)\s+\.tarot-how,\s*\.tarot-page:has\(#stage \.stage-reveal\)\s+\.tarot-how,\s*\.tarot-page:has\(#stage \.stage-synth\)\s+\.tarot-how,\s*\.tarot-page:has\(#stage \.result\)\s+\.tarot-how\s*\{[^}]*display:\s*none/s,
+  'process explanation must be hidden throughout shuffle, reveal, synthesis and result states',
+);
+assert.match(
+  css,
+  /\.tarot-page:has\(#stage \.stage-shuffle\)\s+\.tarot-stage-shell__art\s*\{[^}]*width:\s*420px[^}]*height:\s*420px/s,
+  'shuffle state must use the 420px Figma seer measure',
+);
+assert.match(
+  css,
+  /\.tarot-page:has\(#stage \.result\)\s+\.result\s*\{[^}]*max-width:\s*1328px/s,
+  'completed result must use the 1328px Figma shell',
+);
+assert.match(
+  css,
+  /\.tarot-page:has\(#stage \.result\)\s+\.result\s*>\s*div:nth-child\(2\)\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s,
+  'completed result cards must use three desktop columns',
+);
+assert.match(
+  css,
+  /\.tarot-page:has\(#stage \.result\)\s+\.result\s*>\s*div:nth-child\(2\)\s*>\s*\.result__section:not\(:has\(> \.result__card-block\)\):not\(:has\(\.result__answer\)\):has\(\+ \.result__section \.result__explore\)\s*\{[^}]*linear-gradient/s,
+  'Keep in Mind must override the generic panel with the Figma violet treatment',
+);
+assert.match(
+  css,
+  /\.tarot-page:has\(#stage \.result\)\s+\.result\s*>\s*div:nth-child\(2\)\s*>\s*\.result__section:not\(:has\(> \.result__card-block\)\):not\(:has\(\.result__answer\)\):has\(\.result__explore\)\s*\{[^}]*background:\s*transparent/s,
+  'Explore Further must override the generic panel with the open Figma layout',
+);
+assert.match(
+  css,
+  /@media\s*\(max-width:\s*767px\)[\s\S]*?\.tarot-page:has\(#stage \.result\)\s+\.result\s*>\s*div:nth-child\(2\)\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s,
+  'completed result must collapse to one mobile column',
+);
+assert.match(
+  css,
+  /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.tarot-page:has\(#stage \.stage-shuffle\)\s+\.tarot-stage-shell__art\s*\{[^}]*animation:\s*none/s,
+  'shuffle art must stop pulsing when reduced motion is requested',
+);
 
 for (const key of [
   'Tarot Reading',
@@ -98,6 +147,8 @@ for (const key of [
   'Focus on Your Question',
   'Choose a Spread & Reveal the Cards',
   'Save & Revisit Anytime',
+  'Shuffling for your question…',
+  'When ready, the cards will reveal one by one.',
 ]) {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   assert.match(config, new RegExp(`"${escapedKey}"\\s*:\\s*"[^"]+"`), `Chinese dictionary must cover: ${key}`);
