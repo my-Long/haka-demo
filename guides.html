@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n>AI Guides — Lunavia</title>
+  <meta name="description" data-i18n-attr="content:Talk with an AI Guide on Lunavia. Each AI Guide is an AI-generated conversation for entertainment and self-reflection, not a prediction service." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/base.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/guides.css?v=20260813-guides-figma-r2" />
+</head>
+<body data-page="guides">
+  <div class="shell">
+    <main class="main" id="main">
+      <div class="guides-page">
+        <section class="guides-hero" aria-labelledby="guides-title">
+          <div class="guides-hero__copy" data-reveal>
+            <p class="guides-hero__eyebrow"><span aria-hidden="true">✦</span> <span data-i18n>AI Guides</span></p>
+            <h1 class="guides__title" id="guides-title" data-i18n-attr="aria-label:Choose a Guide who will get to know and understand you over time.">
+              <span data-i18n>Choose a</span><span class="guides__title-space guides__title-space--always">&nbsp;</span><span class="guides__title-accent" data-i18n>Guide</span><span class="guides__title-space guides__title-space--en">&nbsp;</span><span data-i18n>who will get to know and understand you over time.</span>
+            </h1>
+            <p class="guides__sub">
+              <span data-i18n>Each Guide has a unique personality and area of expertise.</span><br />
+              <span data-i18n>Unlock a Guide to chat for</span> <strong data-i18n>30 days</strong><span data-i18n>, with</span> <strong data-i18n>3M tokens</strong> <span data-i18n>included.</span>
+            </p>
+            <p class="guides-hero__cost" aria-label="150,000 Gold Coins, all Guides included, 3 million tokens" data-i18n-attr="aria-label:150,000 Gold Coins, all Guides included, 3 million tokens">
+              <span data-i18n>Cost</span>
+              <span class="guides-hero__coin" aria-hidden="true"></span>
+              <strong>150,000</strong>
+              <span aria-hidden="true">•</span>
+              <span data-i18n>All Guides included</span>
+              <span aria-hidden="true">•</span>
+              <span data-i18n>3M tokens</span>
+            </p>
+
+            <!-- access 状态 / 解锁入口（由 guides.js 注入） -->
+            <div class="guides__access" id="accessBar"></div>
+          </div>
+
+          <div class="guides-hero__art" aria-hidden="true" data-reveal>
+            <img class="guides-hero__stars" src="assets/images/guides/figma-334-385/stars.png" alt="" />
+            <img class="guides-hero__shards" src="assets/images/guides/figma-334-385/shards.png" alt="" />
+            <img class="guides-hero__figure guides-hero__figure--selene" src="assets/images/guides/figma-334-385/selene.png?v=20260813-guides-figma-r2" alt="" />
+            <img class="guides-hero__figure guides-hero__figure--orion" src="assets/images/guides/figma-334-385/orion.png?v=20260813-guides-figma-r2" alt="" />
+            <img class="guides-hero__figure guides-hero__figure--mira" src="assets/images/guides/figma-334-385/mira.png?v=20260813-guides-figma-r2" alt="" />
+            <img class="guides-hero__figure guides-hero__figure--elara" src="assets/images/guides/figma-334-385/elara.png?v=20260813-guides-figma-r2" alt="" />
+          </div>
+        </section>
+
+        <section class="guides-collection" aria-labelledby="guides-collection-title">
+          <header class="guides-collection__head" data-reveal>
+            <h2 id="guides-collection-title" data-i18n>Chat with Four AI Guides</h2>
+            <p data-i18n>Choose a perspective for your question. Each AI Guide is designed for entertainment and self-reflection.</p>
+          </header>
+
+          <!-- 四张 Guide 卡（由 guides.js 注入） -->
+          <div class="guides__grid" id="guidesGrid" data-reveal></div>
+
+          <p class="guides__footnote" data-i18n>
+            AI Guides are AI-generated. They are not a real person, not a prediction service, and not professional advice.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script src="assets/js/core/config.js?v=20260813-guides-figma-r2"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/data/guides.js"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/auth-modal.js"></script>
+  <script src="assets/js/components/coin-gate.js"></script>
+  <script src="assets/js/components/starfield.js"></script>
+  <script src="assets/js/components/header.js"></script>
+  <script src="assets/js/components/footer.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/guides.js?v=20260813-guides-figma-r2"></script>
+</body>
+</html>

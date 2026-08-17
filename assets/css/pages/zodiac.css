@@ -1,0 +1,1077 @@
+/* ==========================================================================
+   Lunavia — Zodiac Portrait 页面样式
+   规范来源：08星座分析报告
+   §3  首屏：深色星空 + 十二星座圆环 + 中央主星呼吸
+   §10 揭晓动画：5 秒六段式（Into the Stars → Zodiac Search → Lock →
+       Constellation Forming → Reveal → 报告承接），以及 Reveal Hold
+   §12 结果页：Hero → Your Core → Inner World → Relationships →
+       Career & Drive → Strength / Blind Spot → Ending
+   §17 History 抽屉：桌面右侧抽屉 / 移动全屏抽屉
+   动效可访问性见文件末尾 prefers-reduced-motion 段（§10.10）。
+   ========================================================================== */
+
+.zodiac {
+  padding: 72px 0 112px;
+  position: relative;
+}
+
+/* 单页连续体验：四个视图在同一页内切换，不做页面跳转（§3.3） */
+.z-view { animation: zFadeUp var(--dur-slow) var(--ease-out) both; }
+@keyframes zFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   1 · 十二星座圆环（首屏与揭晓动画共用，不做复杂星盘）
+   几何：node 是与圆环等大的旋转层，chip 贴在顶部边缘，
+   半径天然等于圆环半径，因此完全跟随容器尺寸自适应。
+   ========================================================================== */
+
+.z-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(247, 221, 158, 0.055), transparent 28%),
+    radial-gradient(circle at 50% 50%, transparent 57%, rgba(163, 79, 240, 0.035) 74%, transparent 75%);
+  box-shadow: inset 0 0 80px rgba(163, 79, 240, 0.035);
+}
+.z-ring::before,
+.z-ring::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 221, 158, 0.14);
+}
+.z-ring::before {
+  inset: 7%;
+  box-shadow: 0 0 34px rgba(247, 221, 158, 0.025);
+}
+.z-ring::after  { inset: 25%; border-color: rgba(247, 221, 158, 0.12); }
+
+.z-ring__orbit {
+  position: absolute;
+  inset: 0;
+  animation: zSpin 82s linear infinite;
+}
+
+.z-ring__node {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  transform: rotate(var(--a));
+  transition: transform var(--dur-slower) var(--ease-out);
+}
+
+.z-ring__chip {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(247, 221, 158, 0.12), rgba(44, 27, 65, 0.42) 58%, transparent 76%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(163, 79, 240, 0.055));
+  border: 1px solid rgba(247, 221, 158, 0.34);
+  color: var(--text-muted);
+  transform: rotate(calc(var(--a) * -1));
+  transition: opacity var(--dur-slow) var(--ease-out),
+              color var(--dur-base), border-color var(--dur-base),
+              box-shadow var(--dur-base);
+  box-shadow:
+    0 0 24px rgba(163, 79, 240, 0.16),
+    inset 0 0 16px rgba(247, 221, 158, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.z-ring__image {
+  position: absolute;
+  z-index: 1;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  min-width: 56px;
+  min-height: 56px;
+  display: block;
+  background: transparent;
+  border-radius: inherit;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.96;
+  filter: saturate(1.2) contrast(1.14) brightness(1.08);
+  -webkit-mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.78) 72%, transparent 100%);
+  mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.78) 72%, transparent 100%);
+  animation: zCounterSpin 82s linear infinite;
+}
+
+.z-ring__fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 12px currentColor;
+  animation: zCounterSpin 82s linear infinite;
+}
+
+.z-ring__chip.has-image-error .z-ring__image { display: none; }
+.z-ring__chip.has-image-error .z-ring__fallback { opacity: 1; }
+
+/* 中央主星：缓慢呼吸发光 */
+.z-ring__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+              rgba(255, 233, 181, 0.9) 0%,
+              rgba(247, 221, 158, 0.22) 32%,
+              rgba(163, 79, 240, 0.08) 52%,
+              transparent 72%);
+  box-shadow: 0 0 64px rgba(247, 221, 158, 0.2);
+  animation: zBreathe 6.5s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+
+/* 缓慢流动的星点 */
+.z-ring__dustfield {
+  position: absolute;
+  inset: 0;
+  transition: transform 1400ms var(--ease-in-out), opacity 1400ms var(--ease-in-out);
+  pointer-events: none;
+}
+.z-ring__dust {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--text-soft);
+  left: var(--x);
+  top: var(--y);
+  opacity: 0.4;
+  animation: zTwinkle var(--dur-twinkle, 9s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes zSpin        { to { transform: rotate(360deg); } }
+@keyframes zCounterSpin { to { transform: rotate(-360deg); } }
+@keyframes zBreathe {
+  0%, 100% { transform: scale(1);    opacity: 0.72; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+@keyframes zTwinkle {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.85; }
+}
+
+/* ==========================================================================
+   2 · 首屏 INTRO
+   ========================================================================== */
+
+.z-intro {
+  display: grid;
+  grid-template-columns: minmax(480px, 520px) minmax(0, 1fr);
+  gap: clamp(64px, 7vw, 112px);
+  align-items: center;
+  min-height: 520px;
+}
+.z-ring-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  overflow: clip;
+  overflow-clip-margin: 32px;
+}
+.z-intro__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.75rem);
+  line-height: var(--lh-tight);
+  margin-bottom: var(--sp-4);
+  color: var(--violet-bright);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .z-intro__title {
+    background: linear-gradient(180deg, #fff 0%, #ead2f5 52%, var(--violet-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.z-intro__sub {
+  font-size: var(--fs-body-l);
+  color: var(--text-soft);
+  max-width: 46ch;
+  margin-bottom: var(--sp-8);
+}
+.z-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+.z-note { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ==========================================================================
+   2.1 · 首屏星座视觉预览墙
+   仅用于展示已有图片资产；点击卡片只更新局部预览，不触发任何业务流程。
+   ========================================================================== */
+
+.z-gallery {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(207, 92, 240, 0.12);
+}
+.z-gallery__layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.94fr) minmax(0, 1.56fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.z-gallery__featured { min-width: 0; }
+.z-gallery__feature {
+  height: 100%;
+  min-height: 316px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  border: 1px solid rgba(207, 92, 240, 0.32);
+  border-radius: 24px;
+  background:
+    radial-gradient(110% 80% at 18% 2%, rgba(163, 79, 240, 0.15), transparent 58%),
+    linear-gradient(145deg, #1b3156 0%, #17203f 52%, #3b214c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 60px rgba(2, 1, 6, 0.38);
+}
+.z-gallery__art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 26% 22%, var(--n1) 0%, transparent 56%),
+    radial-gradient(circle at 78% 76%, var(--n2) 0%, transparent 62%),
+    linear-gradient(145deg, #1d3155 0%, #15254a 48%, #42254f 100%);
+}
+.z-gallery__art--featured { min-height: 250px; }
+.z-gallery__art--thumb { aspect-ratio: 1; }
+.z-gallery__nebula {
+  position: absolute;
+  z-index: 0;
+  inset: -22%;
+  background:
+    radial-gradient(circle at 32% 30%, var(--n1) 0%, transparent 58%),
+    radial-gradient(circle at 72% 74%, var(--n2) 0%, transparent 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 60%);
+}
+.z-gallery__image {
+  position: absolute;
+  z-index: 1;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  display: block;
+  background: transparent;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.94;
+  mix-blend-mode: screen;
+  filter: brightness(1.1) contrast(1.08) saturate(1.16);
+  -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 48%, #000 48%, rgba(0, 0, 0, 0.76) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 84% at 50% 48%, #000 48%, rgba(0, 0, 0, 0.76) 70%, transparent 100%);
+}
+.z-gallery__const {
+  position: absolute;
+  z-index: 2;
+  inset: 13%;
+  width: 74%;
+  height: 74%;
+}
+.z-gallery__art .z-const__star { opacity: 0.82; }
+.z-gallery__art .z-const__line { stroke-dashoffset: 0; opacity: 0.34; }
+.z-gallery__veil {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(18, 31, 69, 0.76) 100%);
+}
+.z-gallery__feature-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid rgba(207, 92, 240, 0.14);
+  background: linear-gradient(90deg, rgba(26, 21, 54, 0.98), rgba(47, 27, 66, 0.96));
+}
+.z-gallery__feature-glyph {
+  color: var(--gold-bright);
+  font-size: 32px;
+  line-height: 1;
+  text-shadow: 0 0 22px rgba(232, 200, 122, 0.36);
+}
+.z-gallery__feature-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 1;
+}
+.z-gallery__feature-meta {
+  margin: var(--sp-1) 0 0;
+  color: var(--text-soft);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+}
+.z-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.z-gallery__card {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 24px;
+  background:
+    radial-gradient(100% 70% at 16% 0%, rgba(163, 79, 240, 0.1), transparent 62%),
+    linear-gradient(145deg, #1b3156, #2f224c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 34px rgba(2, 1, 6, 0.24);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.z-gallery__card:hover {
+  border-color: color-mix(in srgb, var(--violet-bright) 58%, var(--border));
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px rgba(2, 1, 6, 0.34);
+}
+.z-gallery__card.is-selected {
+  border-color: var(--violet-bright);
+  box-shadow: 0 0 0 1px rgba(207, 92, 240, 0.22), 0 0 28px rgba(163, 79, 240, 0.22);
+}
+.z-gallery__card:focus-visible {
+  outline: 2px solid var(--violet-bright);
+  outline-offset: 3px;
+}
+.z-gallery__card-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 9px 9px;
+}
+.z-gallery__card-glyph {
+  color: var(--gold);
+  font-size: 17px;
+  line-height: 1;
+}
+.z-gallery__card-name {
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: var(--fs-2xs);
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3 · 生日输入
+   ========================================================================== */
+
+.z-birth { display: grid; place-items: center; min-height: 66vh; }
+.z-birth__card {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 28px;
+  border: 1px solid rgba(207, 92, 240, 0.22);
+  background:
+    radial-gradient(100% 64% at 50% -8%, rgba(163, 79, 240, 0.16), transparent 60%),
+    linear-gradient(145deg, rgba(29, 19, 43, 0.97), rgba(16, 10, 26, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 28px 72px rgba(2, 1, 6, 0.38);
+}
+.z-birth__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  margin-bottom: var(--sp-2);
+}
+.z-birth__hint {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--sp-6);
+}
+.z-birth__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr;
+  gap: var(--sp-3);
+}
+.z-birth__grid .field { margin-bottom: var(--sp-4); }
+.z-birth__preview {
+  min-height: 30px;
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(163, 79, 240, 0.08);
+}
+.z-birth__preview .glyph { font-size: 21px; line-height: 1; color: var(--gold); }
+.z-birth__foot { display: flex; gap: var(--sp-3); margin-top: var(--sp-6); }
+.z-birth__foot .btn:last-child { flex: 1; }
+
+/* ==========================================================================
+   4 · 揭晓动画（§10，标准 5 秒）
+   ========================================================================== */
+
+.z-stage { display: grid; place-items: center; min-height: 72vh; }
+
+.z-reveal {
+  --acc: var(--violet-bright);
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  padding: 36px 48px;
+  border-radius: 28px;
+  border: 1px solid rgba(207, 92, 240, 0.2);
+  background:
+    radial-gradient(75% 58% at 50% 36%, rgba(163, 79, 240, 0.13), transparent 72%),
+    linear-gradient(155deg, rgba(27, 18, 41, 0.88), rgba(11, 7, 18, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 0 88px rgba(3, 2, 7, 0.32), 0 30px 80px rgba(2, 1, 6, 0.34);
+  text-align: center;
+}
+.z-reveal__field {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(430px, 76vw);
+  margin: 0 auto var(--sp-6);
+  transition: transform 500ms var(--ease-out), opacity 500ms var(--ease-out);
+  filter: drop-shadow(0 0 28px rgba(163, 79, 240, 0.11));
+}
+
+/* ---- 10.2 Into the Stars：十二个 Symbol 依次被点亮 ----
+   用阶梯 transition-delay 而非 animation：阶段切换时不会因动画规则失效而闪回。 */
+.z-reveal .z-ring__chip {
+  opacity: 0;
+  transition: opacity 520ms var(--ease-out) var(--d, 0ms),
+              color var(--dur-base), border-color var(--dur-base),
+              box-shadow var(--dur-base);
+}
+.z-reveal.p-intro  .z-ring__chip,
+.z-reveal.p-search .z-ring__chip,
+.z-reveal.p-lock   .z-ring__chip { opacity: 1; color: var(--text-soft); }
+
+/* ---- 10.3 Zodiac Search：旋转提速 + 星点向中心聚拢（不做老虎机式乱闪） ---- */
+.z-reveal.p-intro  .z-ring__orbit { animation-duration: 30s; }
+.z-reveal.p-search .z-ring__orbit { animation-duration: 4.4s; }
+.z-reveal.p-search .z-ring__dustfield { transform: scale(0.5); opacity: 0.95; }
+
+/* ---- 10.4 Lock：其余 11 个变暗、后退、淡出，中央只留用户星座 ---- */
+.z-reveal.p-lock   .z-ring__orbit,
+.z-reveal.p-form   .z-ring__orbit,
+.z-reveal.p-reveal .z-ring__orbit,
+.z-reveal.p-hold   .z-ring__orbit { animation-duration: 34s; }
+
+.z-reveal .z-ring__node.is-dim { transform: rotate(var(--a)) scale(0.78); }
+.z-reveal .z-ring__node.is-dim .z-ring__chip { opacity: 0; transition-delay: 0ms; }
+.z-reveal.p-lock .z-ring__node.is-target .z-ring__chip {
+  opacity: 1;
+  transition-delay: 0ms;
+  color: var(--acc);
+  border-color: var(--acc);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--acc) 42%, transparent);
+}
+.z-reveal.p-form   .z-ring__node.is-target .z-ring__chip,
+.z-reveal.p-reveal .z-ring__node.is-target .z-ring__chip,
+.z-reveal.p-hold   .z-ring__node.is-target .z-ring__chip { opacity: 0; transition-delay: 0ms; }
+.z-reveal.p-form .z-ring::before,
+.z-reveal.p-form .z-ring::after,
+.z-reveal.p-reveal .z-ring::before,
+.z-reveal.p-reveal .z-ring::after,
+.z-reveal.p-hold .z-ring::before,
+.z-reveal.p-hold .z-ring::after { opacity: 0.35; transition: opacity var(--dur-slower); }
+
+/* 中央锁定的星座符号 */
+.z-reveal__glyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--acc);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.28);
+  text-shadow: 0 0 36px color-mix(in srgb, var(--acc) 52%, transparent);
+  transition: opacity 420ms var(--ease-out), transform 620ms var(--ease-out),
+              font-size 520ms var(--ease-out);
+  pointer-events: none;
+}
+.z-reveal.p-lock .z-reveal__glyph { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.z-reveal.p-form   .z-reveal__glyph,
+.z-reveal.p-reveal .z-reveal__glyph,
+.z-reveal.p-hold   .z-reveal__glyph,
+.z-reveal.p-handoff .z-reveal__glyph {
+  opacity: 0.92;
+  font-size: 28px;
+  transform: translate(-50%, -50%) translateY(-40%) scale(1);
+}
+
+/* ---- 10.5 Constellation Forming：星点逐个亮起、连线生长 ---- */
+.z-const {
+  position: absolute;
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+  overflow: visible;
+}
+.z-const__star {
+  fill: var(--acc);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.z-const__line {
+  stroke: var(--acc);
+  stroke-width: 0.45;
+  opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.z-reveal.p-form   .z-const__star,
+.z-reveal.p-reveal .z-const__star,
+.z-reveal.p-hold   .z-const__star,
+.z-reveal.p-handoff .z-const__star {
+  animation: zStarIn 420ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.z-reveal.p-form   .z-const__line,
+.z-reveal.p-reveal .z-const__line,
+.z-reveal.p-hold   .z-const__line,
+.z-reveal.p-handoff .z-const__line {
+  animation: zLineGrow 480ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes zStarIn {
+  from { opacity: 0;    transform: scale(0.2); }
+  60%  { opacity: 1;    transform: scale(1.5); }
+  to   { opacity: 0.95; transform: scale(1); }
+}
+@keyframes zLineGrow { to { stroke-dashoffset: 0; } }
+
+/* 光晕扩散：轻，不做爆炸 / 烟花 / 高饱和光污染 */
+.z-reveal__halo {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+              color-mix(in srgb, var(--acc) 24%, transparent) 0%, transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+}
+.z-reveal.p-reveal .z-reveal__halo { animation: zHalo 900ms var(--ease-out) both; }
+@keyframes zHalo {
+  0%   { opacity: 0;    transform: scale(0.82); }
+  45%  { opacity: 0.92; transform: scale(1.06); }
+  100% { opacity: 0.30; transform: scale(1); }
+}
+
+/* ---- 10.9 Reveal Hold：星图非常缓慢呼吸 ---- */
+.z-reveal.p-hold .z-const { animation: zHoldBreathe 4.4s var(--ease-in-out) infinite; }
+.z-reveal.p-hold .z-reveal__halo { opacity: 0.3; }
+@keyframes zHoldBreathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.02); }
+}
+
+/* ---- 10.6 Reveal：星座名 / 固定日期范围 / LLM 标题 ---- */
+.z-reveal__meta > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.z-reveal.p-reveal .z-reveal__name,
+.z-reveal.p-hold   .z-reveal__name,
+.z-reveal.p-reveal .z-reveal__range,
+.z-reveal.p-hold   .z-reveal__range { opacity: 1; transform: none; }
+.z-reveal.is-titled .z-reveal__title { opacity: 1; transform: none; }
+.z-reveal.is-titled .z-reveal__lead  { opacity: 1; transform: none; }
+
+.z-reveal__name {
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-2);
+}
+.z-reveal__range {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  letter-spacing: var(--ls-wide);
+  transition-delay: 90ms;
+}
+.z-reveal__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  color: var(--violet-bright);
+  margin-top: var(--sp-5);
+}
+.z-reveal__lead {
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+  line-height: var(--lh-normal);
+  max-width: 48ch;
+  margin: var(--sp-3) auto 0;
+  transition-delay: 120ms;
+}
+.z-reveal__caption {
+  margin-top: var(--sp-6);
+  min-height: 22px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  letter-spacing: var(--ls-wide);
+}
+
+/* ---- 10.7 报告第一帧承接：星座图缩小并上移，约 0.5 秒 ---- */
+.z-reveal.p-handoff .z-reveal__field { transform: scale(0.5) translateY(-16%); opacity: 0.2; }
+.z-reveal.p-handoff .z-reveal__meta,
+.z-reveal.p-handoff .z-reveal__caption { opacity: 0; transition: opacity 320ms; }
+
+/* ==========================================================================
+   5 · 星座视觉资产（§12.1：同一套资产 + 不同裁切 / 遮罩 / 局部放大）
+   首版无位图主视觉，按 §12.1 降级规则以「星图 + 深色宇宙背景 + 文字」呈现，
+   报告内容完整可读。
+   ========================================================================== */
+
+.z-art {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 26% 22%, var(--n1) 0%, transparent 56%),
+    radial-gradient(circle at 78% 76%, var(--n2) 0%, transparent 62%),
+    linear-gradient(145deg, #172846 0%, #101d3b 48%, #301b3e 100%);
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+}
+.z-art__nebula {
+  position: absolute;
+  z-index: 0;
+  inset: -22%;
+  background:
+    radial-gradient(circle at 32% 30%, var(--n1) 0%, transparent 58%),
+    radial-gradient(circle at 72% 74%, var(--n2) 0%, transparent 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.03), transparent 60%);
+  transform: scale(var(--crop-s, 1)) translate(var(--crop-x, 0), var(--crop-y, 0));
+  filter: brightness(var(--crop-b, 1)) saturate(var(--crop-sat, 1));
+}
+.z-art__image {
+  position: absolute;
+  z-index: 1;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  display: block;
+  background: transparent;
+  object-fit: cover;
+  object-position: center;
+  opacity: var(--image-o, 0.92);
+  mix-blend-mode: screen;
+  filter: brightness(1.08) contrast(1.06) saturate(1.1);
+  transform: scale(var(--crop-s, 1)) translate(var(--crop-x, 0), var(--crop-y, 0));
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 48%, #000 48%, rgba(0, 0, 0, 0.76) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 48%, #000 48%, rgba(0, 0, 0, 0.76) 70%, transparent 100%);
+}
+.z-art__const {
+  position: absolute;
+  z-index: 2;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  transform: scale(var(--crop-s, 1)) translate(var(--crop-x, 0), var(--crop-y, 0));
+}
+.z-art .z-const__star { opacity: 0.9; }
+.z-art .z-const__line { stroke-dashoffset: 0; opacity: 0.38; }
+.z-art__veil {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(15, 27, 62, 0.76) 100%);
+}
+.z-art__glyph {
+  position: absolute;
+  z-index: 4;
+  right: var(--sp-5);
+  bottom: var(--sp-4);
+  font-size: 26px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--acc) 72%, white);
+  opacity: 0.72;
+}
+
+/* 章节裁切参数：同一套资产，不同呈现 */
+.z-art--core   { --crop-s: 1.10; --crop-x: -3%; --crop-y:   0%; }
+.z-art--inner  { --crop-s: 1.45; --crop-x:  9%; --crop-y:  11%; --crop-b: 0.6;  --crop-sat: 0.72; --image-o: 0.78; }
+.z-art--love   { --crop-s: 1.22; --crop-x: -9%; --crop-y:  -6%; --crop-b: 0.94; }
+.z-art--career { --crop-s: 1.32; --crop-x: 11%; --crop-y: -13%; --crop-b: 0.88; }
+.z-art--hero   { aspect-ratio: 1; border: none; background: transparent; }
+.z-art--hero .z-art__veil  { display: none; }
+.z-art--hero .z-art__glyph { display: none; }
+.z-art--hero .z-art__nebula { inset: -10%; opacity: 0.92; }
+.z-art--hero .z-art__const  { inset: 8%; width: 84%; height: 84%; }
+.z-art--hero .z-art__image { inset: -2%; width: 104%; height: 104%; --image-o: 0.96; }
+
+/* ==========================================================================
+   6 · 报告页（§12）
+   ========================================================================== */
+
+.z-report {
+  padding: 42px;
+  border-radius: 28px;
+  border: 1px solid rgba(207, 92, 240, 0.16);
+  background:
+    radial-gradient(90% 36% at 92% 0%, rgba(163, 79, 240, 0.1), transparent 68%),
+    linear-gradient(155deg, rgba(23, 15, 35, 0.78), rgba(11, 7, 18, 0.88));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 30px 80px rgba(2, 1, 6, 0.28);
+  animation: zFadeUp var(--dur-slower) var(--ease-out) both;
+}
+.z-report__bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+/* ---- Hero：大画面、短文字、大量留白 ---- */
+.z-hero {
+  display: grid;
+  grid-template-columns: minmax(240px, 36%) 1fr;
+  gap: var(--sp-12);
+  align-items: center;
+  padding-bottom: var(--sp-16);
+  border-bottom: 1px solid rgba(207, 92, 240, 0.12);
+}
+.z-hero__art { position: relative; }
+.z-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.z-hero__glyph { font-size: 30px; line-height: 1; color: var(--acc); }
+.z-hero__name {
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+}
+.z-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  letter-spacing: var(--ls-wide);
+  margin-bottom: var(--sp-2);
+}
+.z-hero__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  color: var(--text-muted);
+  margin-bottom: var(--sp-6);
+}
+.z-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-m);
+  line-height: var(--lh-tight);
+  color: var(--violet-bright);
+  margin-bottom: var(--sp-5);
+}
+.z-hero__summary {
+  font-size: var(--fs-body-l);
+  color: var(--text-soft);
+  line-height: var(--lh-loose);
+  max-width: 58ch;
+}
+
+/* ---- 通用章节 ---- */
+.z-sec { padding: 80px 0; border-bottom: 1px solid rgba(207, 92, 240, 0.1); }
+.z-sec__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-12);
+  align-items: center;
+}
+.z-sec__grid--flip .z-sec__body { order: 2; }
+.z-sec__eyebrow {
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-widest);
+  color: var(--acc);
+  margin-bottom: var(--sp-3);
+}
+.z-sec__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-snug);
+  margin-bottom: var(--sp-5);
+}
+.z-sec__lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  color: var(--text);
+  margin-bottom: var(--sp-4);
+}
+.z-sec__text { color: var(--text-soft); line-height: var(--lh-loose); max-width: 56ch; }
+
+/* ---- Strength / Blind Spot：减少图片信息，突出文字 ---- */
+.z-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+.z-duo__cell {
+  padding: var(--sp-8);
+  border-radius: var(--r-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(163, 79, 240, 0.025));
+}
+.z-duo__cell--strength { border-color: color-mix(in srgb, var(--acc) 30%, transparent); }
+.z-duo__label {
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-widest);
+  color: var(--text-muted);
+  margin-bottom: var(--sp-3);
+}
+.z-duo__cell--strength .z-duo__label { color: var(--acc); }
+.z-duo__text { color: var(--text-soft); line-height: var(--lh-loose); }
+
+/* ---- Ending：星空重新增强，星座图再次出现 ---- */
+.z-ending { position: relative; text-align: center; padding: var(--sp-24) 0 var(--sp-16); }
+.z-ending__const {
+  position: relative;
+  width: min(260px, 58vw);
+  aspect-ratio: 1;
+  margin: 0 auto var(--sp-8);
+  opacity: 0.85;
+}
+.z-ending__text {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  max-width: 40ch;
+  margin: 0 auto var(--sp-10);
+}
+.z-ending__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+.z-ending__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-5);
+  font-size: var(--fs-sm);
+}
+.z-inline-note {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+.z-disclaimer {
+  margin-top: var(--sp-12);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  text-align: center;
+  line-height: var(--lh-normal);
+}
+
+/* ==========================================================================
+   7 · History 抽屉（§17.1）
+   ========================================================================== */
+
+.z-drawer { position: fixed; inset: 0; z-index: var(--z-drawer); }
+.z-drawer[hidden] { display: none; }
+.z-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 3, 9, 0.74);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity var(--dur-base);
+}
+.z-drawer.is-open .z-drawer__scrim { opacity: 1; }
+.z-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(440px, 92vw);
+  border-radius: 28px;
+  border: 1px solid rgba(207, 92, 240, 0.18);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background:
+    radial-gradient(110% 40% at 100% 0%, rgba(163, 79, 240, 0.14), transparent 64%),
+    linear-gradient(160deg, rgba(29, 19, 43, 0.985), rgba(13, 8, 21, 0.99));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), -24px 0 72px rgba(2, 1, 6, 0.48);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.z-drawer.is-open .z-drawer__panel { transform: none; }
+.z-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-5) var(--sp-6);
+  border-bottom: 1px solid rgba(207, 92, 240, 0.12);
+}
+.z-drawer__title { font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
+.z-drawer__body { flex: 1; overflow-y: auto; padding: var(--sp-4) var(--sp-5) var(--sp-10); }
+
+.z-hitem {
+  --acc: var(--violet-bright);
+  width: 100%;
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-3);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(163, 79, 240, 0.025));
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+.z-hitem:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.z-hitem__glyph {
+  width: 30px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--acc);
+}
+.z-hitem__name {
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.z-hitem__title { font-weight: var(--fw-semibold); margin-bottom: var(--sp-2); }
+.z-hitem__meta { font-size: var(--fs-xs); color: var(--text-faint); }
+
+/* ==========================================================================
+   8 · 响应式
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .z-intro {
+    grid-template-columns: 1fr;
+    gap: var(--sp-10);
+    text-align: center;
+    min-height: 0;
+  }
+  .z-intro__sub { margin-inline: auto; }
+  .z-intro__actions { justify-content: center; }
+  .z-ring-wrap { max-width: 420px; order: -1; }
+
+  .z-gallery__layout { grid-template-columns: minmax(250px, 0.84fr) minmax(0, 1.16fr); }
+  .z-gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .z-hero { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .z-hero__art { max-width: 320px; margin-inline: auto; }
+
+  /* 移动端：先文后图（§12.2） */
+  .z-sec__grid { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .z-sec__grid--flip .z-sec__body { order: 0; }
+  .z-sec__figure { max-width: 460px; }
+
+  .z-duo { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+  .zodiac { padding: 40px 0 64px; }
+  .z-intro { grid-template-columns: 1fr; gap: 36px; }
+  /* 移动端降低圆环细节，但符号仍需可读、主按钮必须清楚可点（§3.2） */
+  .z-ring-wrap { max-width: 286px; }
+  .z-ring__chip { width: 48px; height: 48px; }
+  .z-ring__fallback { font-size: 16px; }
+  .z-ring__core { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+
+  .z-gallery { margin-top: var(--sp-6); padding-top: var(--sp-6); }
+  .z-gallery__layout { grid-template-columns: 1fr; }
+  .z-gallery__featured { max-width: 420px; width: 100%; margin-inline: auto; }
+  .z-gallery__feature { min-height: 0; }
+  .z-gallery__art--featured { min-height: 220px; }
+  .z-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .z-gallery__card { border-radius: 20px; }
+  .z-gallery__card-copy { padding: 9px 10px 11px; gap: 5px; }
+  .z-gallery__card-name { font-size: 11px; }
+
+  .z-birth { min-height: 0; }
+  .z-birth__card { padding: 24px 20px; border-radius: 24px; }
+  .z-birth__grid { grid-template-columns: 1fr; }
+  .z-birth__foot { flex-direction: column-reverse; }
+  .z-birth__foot .btn { width: 100%; }
+
+  .z-stage { min-height: 0; }
+  .z-reveal { padding: 28px 14px; border-radius: 24px; }
+  .z-reveal__field { width: min(288px, 78vw); }
+  .z-reveal__glyph { font-size: 48px; }
+
+  .z-report { padding: 24px 18px; border-radius: 24px; }
+  .z-sec { padding: 48px 0; }
+  .z-ending { padding: var(--sp-16) 0 var(--sp-10); }
+  .z-ending__actions .btn { width: 100%; }
+  .z-drawer__panel { width: 100vw; border-radius: 0; border: 0; }
+}
+
+/* ==========================================================================
+   9 · 动效可访问性（§10.10）
+   降低旋转、推进与粒子密度；关键状态一律有文本提示，不依赖动画传达信息。
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .z-view, .z-report { animation: none; }
+  .z-ring__orbit, .z-ring__image, .z-ring__fallback { animation: none !important; }
+  .z-ring__core { animation: zBreathe 10s ease-in-out infinite; }
+  .z-ring__dustfield { display: none; }
+  .z-reveal.p-intro .z-ring__chip,
+  .z-reveal.p-search .z-ring__chip { animation: none; opacity: 1; }
+  .z-reveal .z-const__star { animation: none !important; opacity: 0.95; }
+  .z-reveal .z-const__line { animation: none !important; stroke-dashoffset: 0; }
+  .z-reveal__halo { animation: none !important; opacity: 0.28; }
+  .z-reveal.p-hold .z-const { animation: none; }
+  .z-reveal__field, .z-reveal__glyph, .z-ring__node { transition: none; }
+  .z-hitem:hover { transform: none; }
+  .z-gallery__card { transition: none; }
+  .z-gallery__card:hover { transform: none; }
+}

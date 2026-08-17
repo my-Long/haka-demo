@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2085666991" clip-path="url(#clip0_0_257)">
+<circle id="Ellipse 8852" cx="10" cy="10" r="10" fill="url(#paint0_linear_0_257)"/>
+<path id="Vector" d="M14.192 7.63977L9.78828 12.3178C9.38579 12.7454 8.70326 12.7358 8.31298 12.297L6.13011 9.8431" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_257" x1="16.5" y1="18" x2="4.5" y2="2.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#804DF7"/>
+<stop offset="0.73831" stop-color="#CA67FF"/>
+<stop offset="1" stop-color="#F7CDFF"/>
+</linearGradient>
+<clipPath id="clip0_0_257">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

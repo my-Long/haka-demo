@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Lunavia — Account page
+   ========================================================================== */
+
+.account {
+  padding: var(--sp-10) 0 var(--sp-24);
+}
+
+.account__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.account__inner[hidden] { display: none; }
+
+.account__head,
+.account__alert,
+.account__recent,
+.account__billing,
+.account__danger { grid-column: 1 / -1; }
+
+.account__coins { grid-column: 1 / span 4; }
+.account__usage { grid-column: 5 / -1; }
+
+/* ---------- Guest state ---------- */
+.account__guest {
+  max-width: 46ch;
+  margin: var(--sp-16) auto var(--sp-20);
+  padding: 40px 32px;
+  text-align: center;
+  border: 1px solid rgba(207, 92, 240, 0.2);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(163, 79, 240, 0.12), transparent 42%),
+    linear-gradient(180deg, rgba(28, 18, 40, 0.94), rgba(13, 8, 20, 0.9));
+  box-shadow: var(--sh-lg);
+}
+
+.account__guest-text {
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  margin: var(--sp-3) 0 var(--sp-6);
+}
+
+/* ---------- Head ---------- */
+.account__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-6);
+  margin-bottom: var(--sp-8);
+  border-bottom: 1px solid var(--border);
+}
+
+.account__head .u-eyebrow {
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.account__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+.account__email {
+  margin: var(--sp-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  word-break: break-all;
+}
+
+/* ---------- Negative balance alert ---------- */
+.account__alert {
+  border: 1px solid var(--border-gold);
+  border-radius: var(--r-md);
+  background: var(--warning-bg);
+  padding: var(--sp-5) var(--sp-6);
+  margin-bottom: var(--sp-8);
+}
+
+.account__alert[hidden] { display: none; }
+
+.account__alert-title {
+  margin: 0 0 var(--sp-2);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body);
+  color: var(--text);
+}
+
+.account__alert-text {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.account__alert-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+/* ---------- Cards rhythm ---------- */
+.account .card {
+  margin-bottom: 0;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(163, 79, 240, 0.1), transparent 38%),
+    linear-gradient(145deg, rgba(29, 18, 42, 0.94), rgba(13, 8, 20, 0.9));
+  box-shadow: 0 18px 48px rgba(2, 1, 6, 0.28);
+}
+.account .card:last-child { margin-bottom: 0; }
+
+.account .card__title {
+  margin: 0 0 var(--sp-4);
+}
+
+/* ---------- Gold Coins balance ---------- */
+.account__coins-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.account__coins-val {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  color: var(--gold-bright);
+  margin: var(--sp-2) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.account__coins-val.is-negative { color: var(--danger); }
+
+/* ---------- AI Guides usage ---------- */
+.account__usage-title {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.account__usage-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.account__usage-sub + .btn { margin-top: var(--sp-4); }
+
+/* ---------- Recent content ---------- */
+.recent-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.recent-item {
+  display: block;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-elev-1);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.recent-item:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.recent-item:focus-visible {
+  outline: 2px solid var(--violet-bright);
+  outline-offset: 2px;
+}
+
+.recent-item__tag {
+  display: inline-block;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: var(--sp-2);
+}
+
+.recent-item--tarot .recent-item__tag { color: var(--violet-bright); }
+.recent-item--zodiac .recent-item__tag { color: var(--violet-bright); }
+
+.recent-item__title {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  margin-bottom: var(--sp-1);
+}
+
+.recent-item__meta {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.account__recent-empty {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.account__recent-sub {
+  margin: var(--sp-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.account__recent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+/* ---------- Billing tables ---------- */
+.account .table-wrap {
+  overflow-x: auto;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(7, 4, 12, 0.34);
+}
+
+.account__billing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+}
+
+.account__billing-head .card__title { margin: 0; }
+
+.account__table-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.account__table-empty + .btn { margin-top: var(--sp-4); }
+
+.dtable {
+  min-width: 640px;
+  font-size: var(--fs-sm);
+}
+
+.dtable__head,
+.dtable__row {
+  display: grid;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.dtable__head {
+  background: var(--bg-elev-1);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.dtable__row {
+  border-bottom: 1px solid var(--border);
+}
+
+.dtable__row:last-child { border-bottom: 0; }
+.dtable__row:hover { background: var(--surface-hover); }
+
+.dtable--topup .dtable__head,
+.dtable--topup .dtable__row {
+  grid-template-columns: 1.4fr 1.2fr 0.9fr 1.1fr 0.8fr;
+}
+
+.dtable--activity .dtable__head,
+.dtable--activity .dtable__row {
+  grid-template-columns: 1.2fr 1fr 1.6fr 1.1fr 1.1fr 0.8fr;
+}
+
+.dtable__cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.dtable__cell.is-pos { color: var(--success); font-weight: var(--fw-semibold); }
+.dtable__cell.is-neg { color: var(--danger); font-weight: var(--fw-semibold); }
+
+/* Mobile row label, hidden on desktop */
+.dtable__k { display: none; }
+
+/* ---------- Danger zone ---------- */
+.account__danger {
+  border-color: var(--danger);
+}
+
+.account__danger-text {
+  margin: 0 0 var(--sp-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  max-width: 62ch;
+}
+
+/* ---------- Error state ---------- */
+.account__error {
+  margin: 0 0 var(--sp-4);
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .recent-list { gap: var(--sp-3); }
+}
+
+@media (max-width: 767px) {
+  .account { padding-top: var(--sp-6); }
+
+  .account__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .account__inner > * { grid-column: 1 / -1; }
+
+  .account__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .recent-list { grid-template-columns: minmax(0, 1fr); }
+
+  /* Tables collapse into stacked cards */
+  .account .table-wrap { overflow-x: visible; border: 0; border-radius: 0; }
+
+  .dtable { min-width: 0; }
+  .dtable__head { display: none; }
+
+  .dtable__row {
+    display: block;
+    padding: var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--bg-elev-1);
+    margin-bottom: var(--sp-3);
+  }
+
+  .dtable__row:last-child { margin-bottom: 0; }
+
+  .dtable__cell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-2) 0;
+    border-bottom: 1px dashed var(--border);
+    text-align: right;
+  }
+
+  .dtable__cell:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dtable__cell:first-child { padding-top: 0; }
+
+  .dtable__k {
+    display: inline-block;
+    flex: 0 0 auto;
+    text-align: left;
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+}
+
+@media (max-width: 460px) {
+  .account__coins-row { align-items: flex-start; }
+  .account__coins-row .btn { width: 100%; }
+  .account__alert-actions .btn { width: 100%; }
+}
+
+.account .btn--sm,
+.account .segmented__btn { min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-item { transition: none; }
+  .recent-item:hover { transform: none; }
+}

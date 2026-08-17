@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n>AI Guide — Lunavia</title>
+  <meta name="description" data-i18n-attr="content:Have an AI-guided self-reflection conversation with a Lunavia AI Guide. AI-generated entertainment and self-reflection, not a prediction service." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/base.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/guide.css?v=20260813-visual-system" />
+</head>
+<body data-page="guide" data-ui="lunavia-v2">
+  <div class="shell">
+    <main class="main" id="main">
+      <section class="guide" aria-labelledby="guide-name">
+        <div class="guide__layout">
+
+          <!-- ===================== 左：线程列表 ===================== -->
+          <aside class="guide__threads" id="threads" data-i18n-attr="aria-label:Conversations">
+            <div class="guide__threads-head">
+              <button type="button" class="btn btn--secondary btn--block btn--sm" id="newConvBtn" data-i18n>
+                + New Conversation
+              </button>
+            </div>
+            <div class="guide__threads-list" id="threadList"></div>
+          </aside>
+
+          <!-- ===================== 中：聊天 ===================== -->
+          <div class="guide__chat">
+            <header class="guide__bar">
+              <button type="button" class="guide__threads-toggle" id="threadsToggle" data-i18n-attr="aria-label:Open conversations">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="guide__bar-id">
+                <p class="guide__bar-name" id="barName">AI Guide</p>
+                <p class="guide__bar-access" id="barAccess"></p>
+              </div>
+            </header>
+
+            <div class="guide__messages" id="messages" aria-live="polite"></div>
+
+            <!-- 输入区 -->
+            <div class="guide__composer" id="composer">
+              <div class="guide__ref" id="composerRef" hidden></div>
+              <div class="guide__inputwrap">
+                <textarea id="composerInput" class="guide__input" rows="1"
+                  maxlength="2000" data-i18n-attr="placeholder:Share what you want to reflect on..."></textarea>
+                <button type="button" class="guide__send" id="sendBtn" data-i18n-attr="aria-label:Send">
+                  <span id="sendLabel" data-i18n>Send</span>
+                </button>
+              </div>
+              <p class="guide__composer-note" id="composerNote"></p>
+            </div>
+          </div>
+
+          <!-- ===================== 右：Guide 面板 ===================== -->
+          <aside class="guide__panel" id="guidePanel" aria-label="About this AI Guide"></aside>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/data/guides.js"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/auth-modal.js"></script>
+  <script src="assets/js/components/coin-gate.js"></script>
+  <script src="assets/js/components/starfield.js"></script>
+  <script src="assets/js/components/header.js"></script>
+  <script src="assets/js/components/footer.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/guide.js"></script>
+</body>
+</html>

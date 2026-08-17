@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n>Add Gold Coins — Lunavia</title>
+  <meta name="description" data-i18n-attr="content:Add Gold Coins to Lunavia with a one-time purchase. Gold Coins are a virtual balance used only inside Lunavia to unlock Tarot, Zodiac and AI Guides." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/base.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/payment.css?v=20260813-visual-system" />
+</head>
+<body data-page="add-coins" data-ui="lunavia-v2">
+  <div class="shell">
+    <main class="main" id="main">
+      <section class="pay">
+        <div class="container pay__container">
+
+          <!-- 已登录：选择套餐 -->
+          <div id="innerState">
+            <header class="pay__head">
+              <p class="u-eyebrow" data-i18n>Gold Coins</p>
+              <h1 class="pay__title" data-i18n>Add Gold Coins</h1>
+              <p class="pay__sub" data-i18n>Gold Coins are a virtual balance used only inside Lunavia to unlock Tarot, Zodiac and AI Guides.</p>
+            </header>
+            <div class="pay__grid" id="pkgGrid"></div>
+            <div class="pay__foot">
+              <button id="payCta" class="btn btn--primary btn--lg" disabled data-i18n>Select a package</button>
+              <p class="pay__note" data-i18n>One-time purchase. No subscription, no auto-renewal.</p>
+            </div>
+          </div>
+
+          <!-- 未登录：引导登录 -->
+          <div id="guestState" hidden>
+            <div class="pay__guest">
+              <h1 class="pay__title" data-i18n>Add Gold Coins</h1>
+              <p class="pay__sub" data-i18n>Sign in to purchase Gold Coins.</p>
+              <button id="guestSignIn" class="btn btn--primary" data-i18n>Sign in or create account</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 模拟结账浮层（演示用，不接真实支付） -->
+  <div id="checkout" class="checkout" hidden>
+    <div class="checkout__scrim" id="coScrim"></div>
+    <div class="checkout__card" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button type="button" class="modal__close" id="coCloseBtn" aria-label="Close">&times;</button>
+      <h2 id="coTitle" class="checkout__title" data-i18n>Confirm Payment</h2>
+      <div class="checkout__row"><span id="coPkg"></span></div>
+      <div class="checkout__row checkout__row--total"><span data-i18n>Total</span><span id="coAmount"></span></div>
+      <p class="checkout__note" data-i18n>This is a demo checkout. No real payment is processed.</p>
+      <div class="checkout__actions">
+        <button id="coPay" type="button" class="btn btn--primary btn--block"></button>
+        <button id="coCancel" type="button" class="btn btn--ghost btn--block"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/auth-modal.js"></script>
+  <script src="assets/js/components/coin-gate.js"></script>
+  <script src="assets/js/components/starfield.js"></script>
+  <script src="assets/js/components/header.js"></script>
+  <script src="assets/js/components/footer.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/add-gold-coins.js"></script>
+</body>
+</html>

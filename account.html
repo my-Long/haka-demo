@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n>Account — Lunavia</title>
+  <meta name="description" data-i18n-attr="content:Your Lunavia account: Gold Coins balance, AI Guides usage, top-up records, and recent reflections." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/base.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/account.css?v=20260813-visual-system" />
+</head>
+<body data-page="account" data-ui="lunavia-v2">
+  <div class="shell">
+    <main class="main" id="main">
+      <section class="section--tight" aria-labelledby="account-title">
+        <div class="container account" id="accountRoot">
+
+          <!-- 未登录态 -->
+          <div class="account__guest" id="guestState" hidden>
+            <h1 class="account__title" id="account-title" data-i18n>Your Account</h1>
+            <p class="account__guest-text" data-i18n>Sign in to view your Gold Coins, reflections and billing.</p>
+            <button type="button" class="btn btn--primary" id="guestSignIn" data-i18n>Sign in or create account</button>
+          </div>
+
+          <!-- 已登录态 -->
+          <div class="account__inner" id="innerState" hidden>
+            <header class="account__head" data-reveal>
+              <div>
+                <p class="u-eyebrow" data-i18n>Account</p>
+                <h1 class="account__title" id="account-title-signed" data-i18n>Your Account</h1>
+                <p class="account__email" id="accEmail"></p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" id="logoutBtn" data-i18n>Log Out</button>
+            </header>
+
+            <!-- 欠额提示 -->
+            <div class="account__alert" id="negAlert" hidden>
+              <p class="account__alert-title" data-i18n>Your Gold Coins balance needs attention.</p>
+              <p class="account__alert-text" id="negAlertText"></p>
+              <div class="account__alert-actions">
+                <button type="button" class="btn btn--primary btn--sm" id="negAdd" data-i18n>Add Gold Coins</button>
+                <a class="link-quiet" id="negContact" href="#" target="_blank" rel="noopener" data-i18n>Contact Support</a>
+              </div>
+            </div>
+
+            <!-- Gold Coins -->
+            <div class="card account__coins" data-reveal>
+              <div class="account__coins-row">
+                <div>
+                  <p class="card__label" data-i18n>Gold Coins balance</p>
+                  <p class="account__coins-val" id="coinsVal"></p>
+                </div>
+                <button type="button" class="btn btn--primary btn--sm" id="addCoinsBtn" data-i18n>Add Gold Coins</button>
+              </div>
+            </div>
+
+            <!-- AI Guides Usage -->
+            <div class="card account__usage" id="usageCard" data-reveal>
+              <h2 class="card__title" data-i18n>AI Guides Usage</h2>
+              <div id="usageBody"></div>
+            </div>
+
+            <!-- Recent Content -->
+            <div class="card account__recent" data-reveal>
+              <h2 class="card__title" data-i18n>Recent Content</h2>
+              <div id="recentBody"></div>
+            </div>
+
+            <!-- Billing -->
+            <div class="card account__billing" data-reveal>
+              <h2 class="card__title" data-i18n>Top-up Records</h2>
+              <div id="topupBody" class="table-wrap"></div>
+            </div>
+
+            <div class="card account__billing" data-reveal>
+              <div class="account__billing-head">
+                <h2 class="card__title" data-i18n>Gold Coins Activity</h2>
+                <div class="segmented segmented--sm" id="activityFilter" role="tablist" data-i18n-attr="aria-label:Filter activity">
+                  <button type="button" class="segmented__btn is-active" data-filter="all" role="tab" data-i18n>All</button>
+                  <button type="button" class="segmented__btn" data-filter="income" role="tab" data-i18n>Income</button>
+                  <button type="button" class="segmented__btn" data-filter="spending" role="tab" data-i18n>Spending</button>
+                </div>
+              </div>
+              <div id="activityBody" class="table-wrap"></div>
+            </div>
+
+            <!-- 危险区 -->
+            <div class="card account__danger" data-reveal>
+              <h2 class="card__title" data-i18n>Delete Account</h2>
+              <p class="account__danger-text" data-i18n>Permanently remove access to your Gold Coins and saved reflections. Payment and legal records may be retained as required.</p>
+              <button type="button" class="btn btn--danger btn--sm" id="deleteBtn" data-i18n>Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/auth-modal.js"></script>
+  <script src="assets/js/components/coin-gate.js"></script>
+  <script src="assets/js/components/starfield.js"></script>
+  <script src="assets/js/components/header.js"></script>
+  <script src="assets/js/components/footer.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/account.js"></script>
+</body>
+</html>

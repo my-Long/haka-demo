@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="Tarot Reflection — Lunavia">Tarot Reflection — Lunavia</title>
+  <meta name="description" data-i18n-attr="content:Ask one question and let symbolic cards reflect what surrounds it. A Tarot Reflection on Lunavia is AI-generated entertainment and self-reflection, not a prediction service." content="Ask one question and let symbolic cards reflect what surrounds it. A Tarot Reflection on Lunavia is AI-generated entertainment and self-reflection, not a prediction service." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/base.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/tarot.css?v=20260813-tarot-figma" />
+</head>
+<body data-page="tarot" data-ui="lunavia-v2">
+  <div class="shell">
+    <main class="main" id="main" data-tarot-figma>
+      <section class="tarot" aria-labelledby="tarot-title">
+        <div class="tarot-page">
+          <div class="tarot-hero">
+            <div class="tarot-hero__copy">
+              <header class="tarot-panel__head" data-reveal>
+                <p class="tarot-eyebrow">
+                  <img src="assets/images/tarot/figma-208-7693/eyebrow.png" alt="" width="26" height="26" />
+                  <span data-i18n="Tarot Reading">Tarot Reading</span>
+                </p>
+                <h1 class="tarot-panel__title" id="tarot-title"
+                    data-i18n-attr="aria-label:Bring your question to the cards, and let the clues slowly unfold.">
+                  <span data-i18n="Bring your question to">Bring your question to</span><span class="tarot-panel__title-space" aria-hidden="true">&nbsp;</span><span class="tarot-panel__title-accent" data-i18n="the cards">the cards</span><span data-i18n=",">,</span><br />
+                  <span data-i18n="and let the clues slowly unfold.">and let the clues slowly unfold.</span>
+                </h1>
+              </header>
+
+              <div class="tarot-panel" data-reveal>
+                <form class="tarot-form" id="tarotForm" autocomplete="off" novalidate>
+                  <div class="tarot-form__question">
+                    <label class="label" for="qInput" data-i18n="What would you like guidance about?">What would you like guidance about?</label>
+                    <div class="tarot-question-box">
+                      <textarea id="qInput" class="textarea" maxlength="300" rows="3"
+                                placeholder="What would you like to ask?" data-i18n-attr="placeholder:What would you like to ask?"></textarea>
+                      <div class="field__counter"><span id="qCount">0</span> / 300</div>
+                      <p class="field__error" id="qError" style="display:none"></p>
+                    </div>
+
+                    <span class="u-sr-only" data-i18n="Choose a focus">Choose a focus</span>
+                    <div class="chips" id="catChips" aria-label="Choose a focus" data-i18n-attr="aria-label:Choose a focus">
+                      <button type="button" class="chip" data-cat="relationships" data-i18n="Relationships">Relationships</button>
+                      <button type="button" class="chip" data-cat="career" data-i18n="Career">Career</button>
+                      <button type="button" class="chip" data-cat="decisions" data-i18n="Decisions">Decisions</button>
+                      <button type="button" class="chip" data-cat="personal_growth" data-i18n="Personal Growth">Personal Growth</button>
+                    </div>
+                  </div>
+
+                  <div class="tarot-form__spread">
+                    <span class="label" data-i18n="Choose a Spread">Choose a Spread</span>
+                    <div class="segmented" id="modeSeg" role="tablist" aria-label="Number of cards">
+                      <button type="button" class="segmented__btn tarot-spread-card" data-mode="single_card" role="tab" aria-selected="false"
+                              data-i18n-attr="aria-label:1 Card · Quick clarity">
+                        <img class="tarot-spread-card__art" src="assets/images/tarot/figma-208-7693/spread-single.png" alt="" width="92" height="92" />
+                        <span class="tarot-spread-card__copy">
+                          <span class="tarot-spread-card__title" data-i18n="1 Card">1 Card</span>
+                          <span class="tarot-spread-card__desc" data-i18n="Simple insight">Simple insight</span>
+                          <span class="tarot-spread-card__price">
+                            <img src="assets/images/tarot/figma-208-7693/coin-small.svg" alt="" width="16" height="16" />
+                            <strong>1,000</strong>
+                          </span>
+                        </span>
+                        <img class="tarot-spread-card__check" src="assets/images/tarot/figma-208-7693/spread-selected.svg" alt="" width="20" height="20" />
+                      </button>
+                      <button type="button" class="segmented__btn tarot-spread-card is-active" data-mode="three_cards" role="tab" aria-selected="true"
+                              data-i18n-attr="aria-label:3 Cards · Deeper reflection">
+                        <img class="tarot-spread-card__art" src="assets/images/tarot/figma-208-7693/spread-three.png" alt="" width="92" height="92" />
+                        <span class="tarot-spread-card__copy">
+                          <span class="tarot-spread-card__title" data-i18n="3 Cards">3 Cards</span>
+                          <span class="tarot-spread-card__desc" data-i18n="Past / Present / Future">Past / Present / Future</span>
+                          <span class="tarot-spread-card__price">
+                            <img src="assets/images/tarot/figma-208-7693/coin-small.svg" alt="" width="16" height="16" />
+                            <strong>2,000</strong>
+                          </span>
+                        </span>
+                        <img class="tarot-spread-card__check" src="assets/images/tarot/figma-208-7693/spread-selected.svg" alt="" width="20" height="20" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="tarot-form__footer">
+                    <button type="submit" class="btn btn--primary btn--lg" id="revealBtn">
+                      <img src="assets/images/tarot/figma-208-7693/reveal.png" alt="" width="22" height="22" />
+                      <span id="revealLabel">Reveal My Cards</span>
+                    </button>
+
+                    <div class="tarot-panel__actions" id="postActions" style="display:none">
+                      <button type="button" class="btn btn--secondary" id="newBtn" data-i18n="Start a New Reading">Start a New Reading</button>
+                      <button type="button" class="btn btn--ghost" id="historyBtn" data-i18n="View History">View History</button>
+                    </div>
+
+                    <div class="tarot-panel__cost" id="costRow">
+                      <div class="price-row">
+                        <span class="price-row__label" data-i18n="This reading">This reading</span>
+                        <span class="u-sr-only" id="modeLabel">3 Cards · Deeper reflection</span>
+                        <span class="price-row__value" id="modeCost"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="tarot-panel__note" id="panelNote" aria-live="polite">
+                    Gold Coins are spent when you reveal. New here? You start with 0 — add some to begin.
+                  </p>
+                </form>
+              </div>
+            </div>
+
+            <div class="tarot-stage-shell" data-reveal>
+              <img class="tarot-stage-shell__art" src="assets/images/tarot/figma-208-7693/seer.png" alt="" width="660" height="660" />
+              <div class="tarot-stage" id="stage" aria-live="polite">
+                <!-- 状态由 pages/tarot.js 注入 -->
+              </div>
+              <p class="tarot-stage-shell__caption" data-i18n="Ready when you are. The cards will reveal one by one.">Ready when you are. The cards will reveal one by one.</p>
+            </div>
+          </div>
+
+          <section class="tarot-how" aria-labelledby="tarot-how-title">
+            <header class="tarot-how__head" data-reveal>
+              <h2 id="tarot-how-title" data-i18n="How the Reading Works">How the Reading Works</h2>
+              <p data-i18n="One focused question, a set of clues made for this moment.">One focused question, a set of clues made for this moment.</p>
+            </header>
+
+            <div class="tarot-how__grid">
+              <article class="tarot-how__card" data-reveal>
+                <img class="tarot-how__art" src="assets/images/tarot/figma-208-7693/step-focus.png" alt="" width="140" height="122" />
+                <span class="tarot-how__number" aria-hidden="true">01</span>
+                <h3 data-i18n="Focus on Your Question">Focus on Your Question</h3>
+                <p data-i18n="Describe a clear, open-ended question, then choose a focus: relationships, career, emotions, decisions, or near-term trends.">Describe a clear, open-ended question, then choose a focus: relationships, career, emotions, decisions, or near-term trends.</p>
+              </article>
+
+              <article class="tarot-how__card" data-reveal>
+                <img class="tarot-how__art" src="assets/images/tarot/figma-208-7693/step-spread.png" alt="" width="140" height="122" />
+                <span class="tarot-how__number" aria-hidden="true">02</span>
+                <h3 data-i18n="Choose a Spread & Reveal the Cards">Choose a Spread &amp; Reveal the Cards</h3>
+                <p data-i18n="A single card offers quick insight, while a three-card spread reveals the situation, its influence, and the guidance in sequence.">A single card offers quick insight, while a three-card spread reveals the situation, its influence, and the guidance in sequence.</p>
+              </article>
+
+              <article class="tarot-how__card" data-reveal>
+                <img class="tarot-how__art" src="assets/images/tarot/figma-208-7693/step-save.png" alt="" width="140" height="122" />
+                <span class="tarot-how__number" aria-hidden="true">03</span>
+                <h3 data-i18n="Save & Revisit Anytime">Save &amp; Revisit Anytime</h3>
+                <p data-i18n="Both full and basic readings are saved. You won’t be charged again when reopening them from Tarot History.">Both full and basic readings are saved. You won’t be charged again when reopening them from Tarot History.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script src="assets/js/core/config.js?v=20260813-tarot-figma"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/data/tarot-cards.js"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/auth-modal.js"></script>
+  <script src="assets/js/components/coin-gate.js"></script>
+  <script src="assets/js/components/starfield.js"></script>
+  <script src="assets/js/components/header.js"></script>
+  <script src="assets/js/components/footer.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/tarot.js?v=20260813-tarot-figma"></script>
+</body>
+</html>

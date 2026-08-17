@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n>Zodiac Portrait — Lunavia</title>
+  <meta name="description" data-i18n-attr="content:Enter your birth date and explore a zodiac-inspired portrait of how you move through life. AI-generated entertainment and self-reflection on Lunavia." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/base.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/layout.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/reference-theme.css?v=20260813-visual-system" />
+  <link rel="stylesheet" href="assets/css/pages/zodiac.css?v=20260813-visual-system" />
+</head>
+<body data-page="zodiac" data-ui="lunavia-v2">
+  <div class="shell">
+    <main class="main" id="main">
+      <section class="zodiac" aria-labelledby="z-title">
+        <div class="container zodiac__container">
+
+          <!-- ===================== VIEW 1 · INTRO ===================== -->
+          <div class="z-view is-active" id="viewIntro">
+            <div class="z-intro">
+              <div class="z-ring-wrap">
+                <div class="z-ring" id="introRing" aria-hidden="true"></div>
+              </div>
+              <div class="z-intro__copy">
+                <h1 class="z-intro__title" id="z-title" data-i18n>Discover Your Zodiac</h1>
+                <p class="z-intro__sub" data-i18n>Explore a zodiac-inspired portrait based on your birth date.</p>
+                <div class="z-intro__actions">
+                  <button type="button" class="btn btn--primary btn--lg" id="startBtn" data-i18n>Reveal My Sign</button>
+                  <button type="button" class="btn btn--ghost" id="introHistoryBtn" style="display:none" data-i18n>History</button>
+                </div>
+                <p class="z-note" data-i18n>For entertainment and self-reflection only. Based on your birth date.</p>
+              </div>
+            </div>
+
+            <section class="z-gallery" aria-label="Discover Your Zodiac">
+              <div class="z-gallery__layout">
+                <div class="z-gallery__featured" id="introZodiacFeatured" aria-live="polite"></div>
+                <div class="z-gallery__grid" id="introZodiacGallery" aria-label="Zodiac illustration gallery"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ===================== VIEW 2 · BIRTH DATE ===================== -->
+          <div class="z-view" id="viewBirth" hidden>
+            <div class="z-birth">
+              <div class="z-birth__card card card--elev card--pad-lg">
+                <h2 class="z-birth__title" data-i18n>When were you born?</h2>
+                <p class="z-birth__hint" data-i18n>We only use your birth date to identify your sun sign and create this portrait.</p>
+
+                <form class="z-birth__form" id="birthForm" autocomplete="off" novalidate>
+                  <div class="z-birth__grid">
+                    <div class="field">
+                      <label class="label" for="bMonth" data-i18n>Month</label>
+                      <select class="select" id="bMonth"></select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="bDay" data-i18n>Day</label>
+                      <select class="select" id="bDay"></select>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="bYear" data-i18n>Year</label>
+                      <select class="select" id="bYear"></select>
+                    </div>
+                  </div>
+
+                  <p class="field__error" id="birthError" style="display:none" data-i18n>Enter a valid birth date.</p>
+
+                  <div class="z-birth__preview" id="birthPreview" aria-live="polite"></div>
+
+                  <div class="price-row" id="birthPrice">
+                    <span class="price-row__label" data-i18n>Zodiac Portrait</span>
+                    <span class="price-row__value" id="birthCost"></span>
+                  </div>
+
+                  <div class="z-birth__foot">
+                    <button type="button" class="btn btn--ghost" id="birthBack" data-i18n>Back</button>
+                    <button type="submit" class="btn btn--primary btn--lg" id="continueBtn" data-i18n>Continue</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================== VIEW 3 · REVEAL ===================== -->
+          <div class="z-view" id="viewReveal" hidden>
+            <div class="z-stage" id="zStage" aria-live="polite"></div>
+          </div>
+
+          <!-- ===================== VIEW 4 · REPORT ===================== -->
+          <div class="z-view" id="viewReport" hidden></div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================= HISTORY DRAWER ========================= -->
+  <div class="z-drawer" id="historyDrawer" hidden>
+    <div class="z-drawer__scrim" data-close></div>
+    <aside class="z-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="z-drawer__head">
+        <h2 class="z-drawer__title" id="drawerTitle" data-i18n>History</h2>
+        <button type="button" class="modal__close" data-close data-i18n-attr="aria-label:Close history">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+      <div class="z-drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/data/zodiac.js"></script>
+  <script src="assets/js/data/zodiac-art.js?v=20260811"></script>
+  <script src="assets/js/components/modal.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+  <script src="assets/js/components/auth-modal.js"></script>
+  <script src="assets/js/components/coin-gate.js"></script>
+  <script src="assets/js/components/starfield.js"></script>
+  <script src="assets/js/components/header.js"></script>
+  <script src="assets/js/components/footer.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/zodiac.js?v=20260812-ring-art1"></script>
+</body>
+</html>

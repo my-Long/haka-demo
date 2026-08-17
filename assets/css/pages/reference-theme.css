@@ -1,0 +1,769 @@
+/* ==========================================================================
+   Lunavia UI V2 — opt-in reference theme
+   Every selector is intentionally scoped to body[data-ui="lunavia-v2"].
+   ========================================================================== */
+
+body[data-ui="lunavia-v2"] {
+  --bg-void: #0d0814;
+  --bg-deep: #100a19;
+  --bg-elev-1: #151020;
+  --bg-elev-2: #1a1228;
+  --bg-elev-3: #241832;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --surface-active: rgba(255, 255, 255, 0.11);
+  --surface-sunken: rgba(7, 4, 12, 0.58);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-gold: rgba(247, 221, 158, 0.38);
+  --border-violet: rgba(207, 92, 240, 0.38);
+  --text: #f8f7fc;
+  --text-soft: #c9bed5;
+  --text-muted: #b0a0c2;
+  --text-faint: #81758f;
+  --text-on-gold: #241707;
+  --gold: #f7dd9e;
+  --gold-bright: #ffe9b5;
+  --gold-deep: #d7af5f;
+  --violet: #a34ff0;
+  --violet-bright: #cf5cf0;
+  --violet-deep: #7134a8;
+  --font-display: "Noto Serif SC", "Cormorant Garamond", serif;
+  --font-body: "Noto Sans SC", "Inter", sans-serif;
+  --shell-max: 1328px;
+  --shell-wide: 1400px;
+  --header-h: 100px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-card: 24px;
+  --sh-sm: 0 4px 18px rgba(2, 1, 6, 0.28);
+  --sh-md: 0 18px 48px rgba(2, 1, 6, 0.34);
+  --sh-lg: 0 30px 84px rgba(2, 1, 6, 0.52);
+  --sh-gold: 0 16px 46px rgba(215, 175, 95, 0.18);
+  --sh-violet: 0 18px 54px rgba(163, 79, 240, 0.2);
+  background-color: #0d0814;
+  background-image:
+    radial-gradient(70rem 40rem at 82% -12%, rgba(111, 52, 168, 0.18), transparent 68%),
+    radial-gradient(48rem 34rem at -8% 24%, rgba(207, 92, 240, 0.075), transparent 72%),
+    radial-gradient(58rem 44rem at 52% 112%, rgba(116, 50, 160, 0.13), transparent 70%),
+    linear-gradient(180deg, #0d0814 0%, #0b0712 46%, #0d0814 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+body[data-ui="lunavia-v2"] h1,
+body[data-ui="lunavia-v2"] h2,
+body[data-ui="lunavia-v2"] h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+body[data-ui="lunavia-v2"] h1 {
+  letter-spacing: -0.025em;
+}
+
+body[data-ui="lunavia-v2"] h2 {
+  letter-spacing: -0.018em;
+}
+
+body[data-ui="lunavia-v2"] p {
+  text-wrap: pretty;
+}
+
+body[data-ui="lunavia-v2"] a:focus-visible,
+body[data-ui="lunavia-v2"] button:focus-visible,
+body[data-ui="lunavia-v2"] input:focus-visible,
+body[data-ui="lunavia-v2"] textarea:focus-visible,
+body[data-ui="lunavia-v2"] select:focus-visible,
+body[data-ui="lunavia-v2"] [tabindex]:focus-visible {
+  outline: 2px solid var(--violet-bright);
+  outline-offset: 3px;
+}
+
+body[data-ui="lunavia-v2"] .bg-aura {
+  background:
+    radial-gradient(68rem 36rem at 82% -10%, rgba(163, 79, 240, 0.16), transparent 68%),
+    radial-gradient(42rem 30rem at 8% 10%, rgba(207, 92, 240, 0.075), transparent 70%),
+    radial-gradient(64rem 46rem at 50% 108%, rgba(113, 52, 168, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(13, 8, 20, 0.2), #0d0814);
+}
+
+body[data-ui="lunavia-v2"] .shell {
+  isolation: isolate;
+}
+
+body[data-ui="lunavia-v2"] .container {
+  max-width: var(--shell-max);
+  padding-inline: 24px;
+}
+
+body[data-ui="lunavia-v2"] .container--wide {
+  max-width: 1400px;
+}
+
+body[data-ui="lunavia-v2"] .container--narrow {
+  max-width: 840px;
+}
+
+body[data-ui="lunavia-v2"] .main {
+  padding-top: var(--header-h);
+}
+
+body[data-ui="lunavia-v2"] .section {
+  padding-block: 96px;
+}
+
+body[data-ui="lunavia-v2"] .section--tight {
+  padding-block: 64px;
+}
+
+body[data-ui="lunavia-v2"] .section--hero {
+  padding-block: 112px 96px;
+}
+
+body[data-ui="lunavia-v2"] .section-head {
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+
+body[data-ui="lunavia-v2"] .section-head h2 {
+  color: var(--text);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: var(--fw-semibold);
+}
+
+body[data-ui="lunavia-v2"] .section-head p {
+  color: var(--text-muted);
+}
+
+body[data-ui="lunavia-v2"] .page-head {
+  padding-block: 80px 48px;
+}
+
+body[data-ui="lunavia-v2"] .page-head h1 {
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: var(--fw-bold);
+}
+
+body[data-ui="lunavia-v2"] .page-head p {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+body[data-ui="lunavia-v2"] .site-header {
+  height: var(--header-h);
+  background: rgba(13, 8, 20, 0.78);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(207, 92, 240, 0.025);
+  backdrop-filter: blur(24px) saturate(132%);
+  -webkit-backdrop-filter: blur(24px) saturate(132%);
+}
+
+body[data-ui="lunavia-v2"] .site-header.is-scrolled {
+  background: rgba(13, 8, 20, 0.94);
+  box-shadow: 0 16px 48px rgba(2, 1, 6, 0.28);
+}
+
+body[data-ui="lunavia-v2"] .header-inner {
+  max-width: 1400px;
+  padding-inline: 36px;
+  gap: 28px;
+}
+
+body[data-ui="lunavia-v2"] .brand {
+  color: var(--text);
+}
+
+body[data-ui="lunavia-v2"] .brand__name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.45rem;
+  font-weight: var(--fw-medium);
+}
+
+body[data-ui="lunavia-v2"] .nav {
+  gap: 6px;
+  margin-left: 10px;
+}
+
+body[data-ui="lunavia-v2"] .nav__link {
+  height: 42px;
+  padding-inline: 18px;
+  border-radius: 12px;
+  color: var(--text-soft);
+}
+
+body[data-ui="lunavia-v2"] .nav__link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+body[data-ui="lunavia-v2"] .nav__link.is-active {
+  color: var(--violet-bright);
+  background: rgba(163, 79, 240, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(207, 92, 240, 0.16);
+}
+
+body[data-ui="lunavia-v2"] .header-actions {
+  gap: 12px;
+}
+
+body[data-ui="lunavia-v2"] .coin-pill,
+body[data-ui="lunavia-v2"] .acct__btn,
+body[data-ui="lunavia-v2"] .lang-switch {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+body[data-ui="lunavia-v2"] .coin-pill {
+  min-height: 42px;
+  border-color: rgba(247, 221, 158, 0.28);
+  background: rgba(247, 221, 158, 0.055);
+}
+
+body[data-ui="lunavia-v2"] .acct__btn {
+  width: 42px;
+  height: 42px;
+}
+
+body[data-ui="lunavia-v2"] .lang-switch {
+  height: 42px;
+}
+
+body[data-ui="lunavia-v2"] .lang-switch__btn {
+  height: 34px;
+}
+
+body[data-ui="lunavia-v2"] .lang-switch__btn.is-active {
+  background: linear-gradient(135deg, var(--violet-bright), var(--violet));
+  color: #fff;
+}
+
+body[data-ui="lunavia-v2"] .acct__menu {
+  border-radius: 16px;
+  border-color: var(--border-strong);
+  background: rgba(25, 17, 37, 0.96);
+  box-shadow: var(--sh-lg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+body[data-ui="lunavia-v2"] .acct__item,
+body[data-ui="lunavia-v2"] .drawer__link {
+  border-radius: 12px;
+}
+
+body[data-ui="lunavia-v2"] .burger,
+body[data-ui="lunavia-v2"] .drawer__close {
+  border-radius: 12px;
+}
+
+body[data-ui="lunavia-v2"] .drawer__scrim {
+  background: rgba(5, 3, 9, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+body[data-ui="lunavia-v2"] .drawer__panel {
+  background:
+    radial-gradient(28rem 22rem at 100% 0%, rgba(163, 79, 240, 0.13), transparent 66%),
+    rgba(18, 11, 28, 0.98);
+  border-left-color: rgba(207, 92, 240, 0.14);
+}
+
+body[data-ui="lunavia-v2"] .drawer__link.is-active {
+  color: var(--violet-bright);
+  background: rgba(163, 79, 240, 0.12);
+}
+
+body[data-ui="lunavia-v2"] .site-footer {
+  margin-top: 96px;
+  padding-block: 72px 36px;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(48rem 24rem at 20% 0%, rgba(207, 92, 240, 0.035), transparent 68%),
+    rgba(10, 6, 16, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+body[data-ui="lunavia-v2"] .footer-grid {
+  gap: 48px;
+  margin-bottom: 52px;
+}
+
+body[data-ui="lunavia-v2"] .footer-brand__desc {
+  color: var(--text-muted);
+}
+
+body[data-ui="lunavia-v2"] .footer-col__title {
+  color: var(--violet-bright);
+  opacity: 0.88;
+}
+
+body[data-ui="lunavia-v2"] .footer-col__list a {
+  color: var(--text-muted);
+}
+
+body[data-ui="lunavia-v2"] .footer-col__list a:hover {
+  color: var(--violet-bright);
+}
+
+body[data-ui="lunavia-v2"] .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.075);
+}
+
+body[data-ui="lunavia-v2"] .footer-disclaimer {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+body[data-ui="lunavia-v2"] .card {
+  border-radius: var(--r-card);
+  border-color: rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
+    rgba(17, 11, 27, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 18px 52px rgba(2, 1, 6, 0.22);
+  backdrop-filter: blur(18px) saturate(118%);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+}
+
+body[data-ui="lunavia-v2"] .card--elev {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018)),
+    rgba(21, 14, 32, 0.86);
+  box-shadow: var(--sh-md);
+}
+
+body[data-ui="lunavia-v2"] .card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(207, 92, 240, 0.34);
+  background:
+    linear-gradient(145deg, rgba(163, 79, 240, 0.08), rgba(255, 255, 255, 0.022)),
+    rgba(21, 14, 32, 0.86);
+  box-shadow: var(--sh-violet);
+}
+
+body[data-ui="lunavia-v2"] .card__title,
+body[data-ui="lunavia-v2"] .card__head h2,
+body[data-ui="lunavia-v2"] .card__head h3,
+body[data-ui="lunavia-v2"] .empty__title,
+body[data-ui="lunavia-v2"] .modal__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+}
+
+body[data-ui="lunavia-v2"] .card__desc {
+  color: var(--text-muted);
+}
+
+body[data-ui="lunavia-v2"] .btn {
+  min-height: 44px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+body[data-ui="lunavia-v2"] .btn--primary {
+  background: linear-gradient(135deg, var(--violet), var(--violet-deep));
+  color: #fff;
+  box-shadow: 0 12px 36px rgba(163, 79, 240, 0.28);
+}
+
+body[data-ui="lunavia-v2"] .btn--primary:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  box-shadow: 0 16px 44px rgba(163, 79, 240, 0.4);
+}
+
+body[data-ui="lunavia-v2"] .btn--violet {
+  background: linear-gradient(135deg, var(--violet), var(--violet-deep));
+  color: #fff;
+  box-shadow: 0 12px 36px rgba(163, 79, 240, 0.28);
+}
+
+body[data-ui="lunavia-v2"] .btn--violet:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 42px rgba(163, 79, 240, 0.34);
+}
+
+body[data-ui="lunavia-v2"] .btn--secondary {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+body[data-ui="lunavia-v2"] .btn--secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(207, 92, 240, 0.4);
+  background: rgba(163, 79, 240, 0.08);
+}
+
+body[data-ui="lunavia-v2"] .btn--ghost:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+body[data-ui="lunavia-v2"] .btn--danger {
+  border-color: rgba(232, 118, 125, 0.38);
+}
+
+body[data-ui="lunavia-v2"] .input,
+body[data-ui="lunavia-v2"] .textarea,
+body[data-ui="lunavia-v2"] .select {
+  min-height: 48px;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(7, 4, 12, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+body[data-ui="lunavia-v2"] .input:hover,
+body[data-ui="lunavia-v2"] .textarea:hover,
+body[data-ui="lunavia-v2"] .select:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body[data-ui="lunavia-v2"] .input:focus,
+body[data-ui="lunavia-v2"] .textarea:focus,
+body[data-ui="lunavia-v2"] .select:focus {
+  border-color: rgba(207, 92, 240, 0.62);
+  background: rgba(9, 5, 15, 0.72);
+  box-shadow: 0 0 0 3px rgba(163, 79, 240, 0.14);
+}
+
+body[data-ui="lunavia-v2"] .textarea {
+  min-height: 128px;
+}
+
+body[data-ui="lunavia-v2"] .label {
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+body[data-ui="lunavia-v2"] .chip,
+body[data-ui="lunavia-v2"] .badge {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+body[data-ui="lunavia-v2"] .chip {
+  min-height: 38px;
+  border-radius: 12px;
+}
+
+body[data-ui="lunavia-v2"] .chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(207, 92, 240, 0.32);
+}
+
+body[data-ui="lunavia-v2"] .chip.is-selected {
+  border-color: rgba(207, 92, 240, 0.58);
+  background: rgba(163, 79, 240, 0.13);
+  color: var(--violet-bright);
+  box-shadow: inset 0 0 0 1px rgba(207, 92, 240, 0.12);
+}
+
+body[data-ui="lunavia-v2"] .badge--gold {
+  border-color: rgba(247, 221, 158, 0.36);
+  background: rgba(247, 221, 158, 0.075);
+}
+
+body[data-ui="lunavia-v2"] .badge--violet {
+  border-color: rgba(207, 92, 240, 0.34);
+  background: rgba(163, 79, 240, 0.09);
+  color: #df9af4;
+}
+
+body[data-ui="lunavia-v2"] .segmented {
+  padding: 4px;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(7, 4, 12, 0.52);
+}
+
+body[data-ui="lunavia-v2"] .segmented__btn {
+  min-height: 40px;
+  border-radius: 12px;
+}
+
+body[data-ui="lunavia-v2"] .segmented__btn.is-active {
+  color: var(--violet-bright);
+  background: rgba(163, 79, 240, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(207, 92, 240, 0.24);
+}
+
+body[data-ui="lunavia-v2"] .price-row {
+  border-radius: 16px;
+  border-color: rgba(247, 221, 158, 0.28);
+  background:
+    linear-gradient(110deg, rgba(247, 221, 158, 0.075), rgba(247, 221, 158, 0.018)),
+    rgba(9, 5, 15, 0.34);
+}
+
+body[data-ui="lunavia-v2"] .price-row__label {
+  color: var(--text-soft);
+}
+
+body[data-ui="lunavia-v2"] .price-row__value {
+  color: var(--gold-bright);
+}
+
+body[data-ui="lunavia-v2"] .modal__scrim {
+  background: rgba(5, 3, 9, 0.76);
+  backdrop-filter: blur(10px);
+}
+
+body[data-ui="lunavia-v2"] .modal__panel {
+  border-radius: 24px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(36rem 20rem at 100% 0%, rgba(163, 79, 240, 0.12), transparent 64%),
+    rgba(24, 16, 36, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 34px 96px rgba(2, 1, 6, 0.62);
+  backdrop-filter: blur(28px) saturate(125%);
+  -webkit-backdrop-filter: blur(28px) saturate(125%);
+}
+
+body[data-ui="lunavia-v2"] .modal__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+body[data-ui="lunavia-v2"] .drawer {
+  color: var(--text);
+}
+
+body[data-ui="lunavia-v2"] .toast {
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(24, 16, 36, 0.94);
+  box-shadow: var(--sh-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+body[data-ui="lunavia-v2"] .table-wrap {
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(8, 5, 13, 0.22);
+}
+
+body[data-ui="lunavia-v2"] .table thead th,
+body[data-ui="lunavia-v2"] .table__head {
+  background: rgba(27, 18, 40, 0.92);
+  color: var(--text-muted);
+}
+
+body[data-ui="lunavia-v2"] .table tbody td,
+body[data-ui="lunavia-v2"] .table__cell {
+  border-color: rgba(255, 255, 255, 0.075);
+  color: var(--text-soft);
+}
+
+body[data-ui="lunavia-v2"] .table tbody tr:hover,
+body[data-ui="lunavia-v2"] .table__row:hover {
+  background: rgba(163, 79, 240, 0.045);
+}
+
+body[data-ui="lunavia-v2"] .empty,
+body[data-ui="lunavia-v2"] .table-empty,
+body[data-ui="lunavia-v2"] .loading {
+  color: var(--text-muted);
+}
+
+body[data-ui="lunavia-v2"] .empty {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body[data-ui="lunavia-v2"] .spinner {
+  border-color: rgba(255, 255, 255, 0.13);
+  border-top-color: var(--violet-bright);
+}
+
+body[data-ui="lunavia-v2"] .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.035) 25%,
+    rgba(163, 79, 240, 0.13) 37%,
+    rgba(255, 255, 255, 0.035) 63%
+  );
+  background-size: 220% 100%;
+}
+
+body[data-ui="lunavia-v2"] .alert {
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+body[data-ui="lunavia-v2"] .progress {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+body[data-ui="lunavia-v2"] .progress__bar {
+  background: linear-gradient(90deg, var(--violet-deep), var(--violet-bright));
+}
+
+@media (max-width: 1023px) {
+  body[data-ui="lunavia-v2"] .header-inner {
+    padding-inline: 24px;
+  }
+
+  body[data-ui="lunavia-v2"] .section {
+    padding-block: 72px;
+  }
+
+  body[data-ui="lunavia-v2"] .section--hero {
+    padding-block: 88px 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  body[data-ui="lunavia-v2"] {
+    --header-h: 58px;
+    background-attachment: scroll;
+  }
+
+  body[data-ui="lunavia-v2"] .container {
+    padding-inline: 16px;
+  }
+
+  body[data-ui="lunavia-v2"] .header-inner {
+    padding-inline: 16px;
+    gap: 12px;
+  }
+
+  body[data-ui="lunavia-v2"] .brand__mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  body[data-ui="lunavia-v2"] .brand__name {
+    font-size: 1.25rem;
+  }
+
+  body[data-ui="lunavia-v2"] .header-actions {
+    gap: 8px;
+  }
+
+  body[data-ui="lunavia-v2"] .coin-pill {
+    min-height: 44px;
+  }
+
+  body[data-ui="lunavia-v2"] .lang-switch {
+    min-height: 44px;
+    padding: 0;
+  }
+
+  body[data-ui="lunavia-v2"] .lang-switch__btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  body[data-ui="lunavia-v2"] .acct__btn,
+  body[data-ui="lunavia-v2"] .burger,
+  body[data-ui="lunavia-v2"] .drawer__close,
+  body[data-ui="lunavia-v2"] .modal__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  body[data-ui="lunavia-v2"] .section,
+  body[data-ui="lunavia-v2"] .section--tight {
+    padding-block: 48px;
+  }
+
+  body[data-ui="lunavia-v2"] .section--hero {
+    padding-block: 64px 48px;
+  }
+
+  body[data-ui="lunavia-v2"] .page-head {
+    padding-block: 48px 32px;
+  }
+
+  body[data-ui="lunavia-v2"] .page-head h1 {
+    font-size: clamp(2rem, 11vw, 2.75rem);
+  }
+
+  body[data-ui="lunavia-v2"] .card {
+    border-radius: 24px;
+  }
+
+  body[data-ui="lunavia-v2"] .card--pad-lg {
+    padding: 24px;
+  }
+
+  body[data-ui="lunavia-v2"] .btn,
+  body[data-ui="lunavia-v2"] .input,
+  body[data-ui="lunavia-v2"] .textarea,
+  body[data-ui="lunavia-v2"] .select,
+  body[data-ui="lunavia-v2"] .chip,
+  body[data-ui="lunavia-v2"] .segmented__btn,
+  body[data-ui="lunavia-v2"] .drawer__link,
+  body[data-ui="lunavia-v2"] .footer-col__list a {
+    min-height: 44px;
+  }
+
+  body[data-ui="lunavia-v2"] .segmented {
+    display: flex;
+    width: 100%;
+  }
+
+  body[data-ui="lunavia-v2"] .segmented__btn {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
+  }
+
+  body[data-ui="lunavia-v2"] .modal {
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  body[data-ui="lunavia-v2"] .modal__panel {
+    max-width: none;
+    padding: 24px;
+    border-radius: 24px 24px 12px 12px;
+  }
+
+  body[data-ui="lunavia-v2"] .site-footer {
+    margin-top: 64px;
+    padding-block: 56px 28px;
+  }
+
+  body[data-ui="lunavia-v2"] .footer-grid {
+    gap: 32px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-ui="lunavia-v2"] *,
+  body[data-ui="lunavia-v2"] *::before,
+  body[data-ui="lunavia-v2"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body[data-ui="lunavia-v2"] .btn:hover,
+  body[data-ui="lunavia-v2"] .chip:hover,
+  body[data-ui="lunavia-v2"] .card--interactive:hover {
+    transform: none;
+  }
+}
